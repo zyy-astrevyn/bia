@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMTECH — Bia's Journal</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}:root{--blue:#3B82F6;--pink:#FF7EB6;--yellow:#FFD93D;--paper:#FFF8EE;--ink:#2B2B2B}
+body{font-family:Nunito,Arial,sans-serif;background:var(--paper);color:var(--ink);background-image:repeating-linear-gradient(transparent 0 31px,#FFE9F3 31px 32px)}
+a{text-decoration:none;color:inherit}.top{position:sticky;top:0;z-index:50;background:rgba(255,248,238,.95);border-bottom:2px dashed var(--pink);display:flex;justify-content:space-between;align-items:center;padding:12px 16px;flex-wrap:wrap;gap:10px}.logo{font-family:Caveat,cursive;font-size:30px;font-weight:700}.logo span{color:var(--pink)}.top nav{display:flex;gap:6px;flex-wrap:wrap}.top nav a{font-size:11px;font-weight:900;padding:8px 12px;border-radius:999px}.top nav a.active,.top nav a:hover{background:var(--blue);color:#fff}
+.wrap{max-width:900px;margin:auto;padding:22px 16px 40px}h1{font-family:Caveat,cursive;font-size:clamp(44px,7vw,64px);line-height:.95;text-align:center}h1 span{color:var(--pink)}.sub{text-align:center;color:#666;margin-top:8px}
+.tabs{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}.tabs button{border:2px solid var(--ink);background:#fff;padding:10px 14px;border-radius:999px;font-weight:900;cursor:pointer;font-size:12px}.tabs button.active{background:var(--blue);color:#fff}
+.detail{display:none;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;margin-top:16px;box-shadow:5px 5px 0 #FFE3F0}.detail.show{display:block}.detail h2{font-family:Caveat,cursive;font-size:36px}.detail h2 span{color:var(--blue)}.detail h4{margin-top:14px;color:var(--pink)}.detail p{line-height:1.8;margin-top:6px;font-size:14px;color:#444}.detail img{width:100%;height:280px;object-fit:cover;border-radius:12px;margin-top:12px;cursor:pointer}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}.viewer.open{display:flex}.viewer img{max-width:100%;max-height:85vh;border-radius:12px}.viewer button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:none;font-size:20px;cursor:pointer}
+footer{text-align:center;padding:24px;font-size:12px;color:#888}
+@media(max-width:600px){.detail img{height:200px}}
+</style></head>
+<body>
+<div class="top"><div class="logo">bia's <span>journal</span> ✎</div><nav><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html" class="active">EMTECH</a><a href="community.html">COMMUNITY & CONTACT</a></nav></div>
+<div class="wrap">
+<h1>EmTech <span>— from scams to Wix</span></h1><p class="sub">6 activities. Lahat tinry ko — kahit yung mga hindi ko pa alam gamitin nung una. Haha.</p>
+<div class="tabs"><button class="active" onclick="showEm(0,this)">01 SCAMS</button><button onclick="showEm(1,this)">02 ROLEPLAY</button><button onclick="showEm(2,this)">03 GROUP INVESTIGATION</button><button onclick="showEm(3,this)">04 MAIL MERGING</button><button onclick="showEm(4,this)">05 EXCEL</button><button onclick="showEm(5,this)">06 WIX</button></div>
+
+<div class="detail show" id="em0"><h2>Types of Scams <span>— wag magpaloko</span></h2><img src="et-a.jpg" onclick="openV(this.src)"><p><b>What I learned:</b> I learned different skills in using digital tools, creating websites, organizing information, and communicating through media. These activities also helped me become more familiar with technology and its uses in everyday life.</p><h4>Challenge</h4><p>Some activities were challenging, especially when learning new tools and figuring out how to use their features. However, I realized that with patience, practice, and teamwork, I can learn new things and improve my skills.</p><h4>How it helped me</h4><p>These activities helped me understand the importance of being responsible and creative when using media and technology. I also learned how to evaluate information, use digital tools properly, and share information effectively.</p></div>
+
+<div class="detail" id="em1"><h2>Roleplay <span>— Topic: Research</span></h2><img src="et-b.jpg" onclick="openV(this.src)"><p><b>What I learned:</b> Same as above — new tools, new skills, and how to communicate through media in a fun, creative way.</p><h4>Challenge</h4><p>Learning new tools + acting + research at the same time? Challenging, pero with patience, practice, and teamwork, natutunan ko rin.</p><h4>How it helped me</h4><p>It taught me to be responsible and creative when using media — and to share information effectively.</p></div>
+
+<div class="detail" id="em2"><h2>Group Investigation <span>— Google Site</span></h2><img src="et-c.jpg" onclick="openV(this.src)"><p><b>What I learned:</b> How to create websites, organize information, and work as a group
