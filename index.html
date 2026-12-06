@@ -4,7 +4,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--blue:#3B82F6;--pink:#FF7EB6;--yellow:#FFD93D;--paper:#FFF8EE;--ink:#2B2B2B;--line:#E8DCC8}
+:root{--blue:#3B82F6;--pink:#FF7EB6;--paper:#FFF8EE;--ink:#2B2B2B;--line:#E8DCC8;--light-blue:#DCEBFF;--light-pink:#FFE3F0}
 body{font-family:Nunito,Arial,sans-serif;background:var(--paper);color:var(--ink);background-image:repeating-linear-gradient(transparent 0 31px,#EAF0FF 31px 32px);overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 .top{position:sticky;top:0;z-index:50;background:rgba(255,248,238,.95);backdrop-filter:blur(8px);border-bottom:2px dashed var(--blue);display:flex;justify-content:space-between;align-items:center;padding:12px 16px;flex-wrap:wrap;gap:10px}
@@ -15,31 +15,29 @@ a{text-decoration:none;color:inherit}
 .mobile-menu.open{display:block}
 .mobile-menu a{display:block;font-weight:900;font-size:13px;padding:11px 4px;border-bottom:1px dashed #ddd}
 .wrap{max-width:1080px;margin:auto;padding:20px 16px 40px}
-/* HERO - TEXT NAGKAKAPATONG PARANG JOURNAL */
-.hero{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start;margin-top:14px}
-.sticker{display:inline-block;background:var(--yellow);padding:6px 12px;font-size:12px;font-weight:900;transform:rotate(-2deg);border:2px solid var(--ink)}
-.sticker.pink{background:#FFD1E5}.sticker.blue{background:#DCEBFF}.sticker.green{background:#D9FFE8}
-.hero h1{font-family:Caveat,cursive;font-size:clamp(52px,8vw,84px);line-height:.9;margin-top:12px;position:relative;z-index:2}.hero h1 span{color:var(--blue)}.hero h1 i{color:var(--pink);font-style:normal}
-.hero p{margin-top:12px;line-height:1.7;color:#555;position:relative;z-index:2}
-/* OVERLAPPING NOTES */
-.overlap-notes{position:relative;margin-top:18px;min-height:150px}
-.note{position:absolute;background:#fff;border:2px solid var(--ink);padding:10px 12px;font-family:Caveat,cursive;font-size:21px;line-height:1.1;box-shadow:3px 3px 0 var(--yellow);max-width:260px}
-.note small{display:block;font-family:Nunito,sans-serif;font-size:10px;font-weight:900;letter-spacing:1px;color:var(--pink)}
-.note.n1{left:0;top:0;transform:rotate(-2deg);z-index:3}
-.note.n2{left:48%;top:28px;transform:rotate(2.5deg);z-index:2;background:#FFE3F0}
-.note.n3{left:12%;top:88px;transform:rotate(-1deg);z-index:4;background:#DCEBFF;font-size:19px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start;margin-top:14px}
+.sticker{display:inline-block;background:var(--light-pink);padding:6px 12px;font-size:12px;font-weight:900;transform:rotate(-2deg);border:2px solid var(--ink)}
+.sticker.pink{background:var(--light-pink)}.sticker.blue{background:var(--light-blue)}.sticker.pink-solid{background:var(--pink);color:#fff}.sticker.blue-solid{background:var(--blue);color:#fff}
+.hero h1{font-family:Caveat,cursive;font-size:clamp(52px,8vw,84px);line-height:.9;margin-top:12px}.hero h1 span{color:var(--blue)}.hero h1 i{color:var(--pink);font-style:normal}
+.hero p{margin-top:12px;line-height:1.7;color:#555}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pills span{border:2px solid var(--ink);background:#fff;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800}.pills span:nth-child(2){background:#FFE3F0}.pills span:nth-child(3){background:#DCEBFF}
 .btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.btns a{padding:13px 18px;border-radius:999px;font-weight:900;font-size:13px;border:2px solid var(--ink)}.btns a.solid{background:var(--pink);color:#fff}.btns a.ghost{background:#fff}
 .photo-card{background:#fff;border:2px solid var(--ink);padding:12px 12px 14px;transform:rotate(2deg);box-shadow:6px 6px 0 var(--blue);position:relative}.photo-card:before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);width:90px;height:24px;background:rgba(255,126,182,.5);border:1px dashed #fff}
 .photo-card img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid #eee;display:block}.photo-card p{font-family:Caveat,cursive;font-size:24px;text-align:center;margin-top:8px}
+.profile-notes{margin-top:14px;position:relative;min-height:150px}
+.profile-notes .note{position:absolute;background:#fff;border:2px solid var(--ink);padding:10px 12px;font-family:Caveat,cursive;font-size:21px;line-height:1.1;box-shadow:3px 3px 0 var(--pink);max-width:260px}
+.profile-notes .note small{display:block;font-family:Nunito,sans-serif;font-size:10px;font-weight:900;letter-spacing:1px;color:var(--pink)}
+.profile-notes .note.n1{left:0;top:0;transform:rotate(-2deg);z-index:3}
+.profile-notes .note.n2{left:48%;top:28px;transform:rotate(2.5deg);z-index:2;background:#FFE3F0}
+.profile-notes .note.n3{left:12%;top:88px;transform:rotate(-1deg);z-index:4;background:#DCEBFF;font-size:19px}
 .card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px;box-shadow:5px 5px 0 #FFE3F0}
 .card h3{font-family:Caveat,cursive;font-size:32px;line-height:1}.card h3 span{color:var(--blue)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-.music{display:flex;gap:14px;align-items:center}.music .cover{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--pink));display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}.music button{border:2px solid var(--ink);background:var(--yellow);padding:10px 14px;border-radius:999px;font-weight:900;cursor:pointer}
-.wall{margin-top:22px;background:#fff;border:2px dashed var(--blue);border-radius:18px;padding:16px;position:relative;min-height:420px;overflow:hidden}.wall h3{font-family:Caveat,cursive;font-size:30px}.wall p{font-size:12px;color:#888}
-.drag{position:absolute;width:128px;background:#fff;border:2px solid var(--ink);padding:6px;cursor:grab;touch-action:none;box-shadow:4px 4px 0 var(--pink)}.drag img{width:100%;height:88px;object-fit:cover;display:block}.drag span{font-family:Caveat,cursive;font-size:17px;display:block;text-align:center;line-height:1.1;margin-top:4px}
+.music{display:flex;gap:14px;align-items:center}.music .cover{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--pink));display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}.music button{border:2px solid var(--ink);background:var(--pink);color:#fff;padding:10px 14px;border-radius:999px;font-weight:900;cursor:pointer}
+.wall{margin-top:22px;background:#fff;border:2px dashed var(--blue);border-radius:18px;padding:16px;position:relative;min-height:520px;overflow:hidden}.wall h3{font-family:Caveat,cursive;font-size:30px}.wall p{font-size:12px;color:#888}
+.drag{position:absolute;width:128px;background:#fff;border:2px solid var(--ink);padding:6px;cursor:grab;touch-action:none;box-shadow:4px 4px 0 var(--pink);user-select:none}.drag:active{cursor:grabbing}.drag img{width:100%;height:88px;object-fit:cover;display:block;pointer-events:none}.drag span{font-family:Caveat,cursive;font-size:17px;display:block;text-align:center;line-height:1.1;margin-top:4px;pointer-events:none}
 .strip-note{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:center}
-.strip-note span{font-family:Caveat,cursive;font-size:20px;background:#fff;border:2px solid var(--ink);padding:6px 14px;transform:rotate(-1deg);box-shadow:3px 3px 0 var(--yellow)}
+.strip-note span{font-family:Caveat,cursive;font-size:20px;background:#fff;border:2px solid var(--ink);padding:6px 14px;transform:rotate(-1deg);box-shadow:3px 3px 0 var(--pink)}
 .strip-note span:nth-child(2){transform:rotate(1.5deg);background:#FFE3F0}
 .strip-note span:nth-child(3){transform:rotate(-2deg);background:#DCEBFF}
 .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
@@ -47,17 +45,17 @@ a{text-decoration:none;color:inherit}
 .mini b{font-size:13px;display:block}.mini p{font-size:12px;color:#666;line-height:1.6;margin-top:6px}
 .mini .tag{font-size:10px;font-weight:900;letter-spacing:1px;color:var(--pink)}
 .subj{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
-.subj div{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:16px;box-shadow:4px 4px 0 var(--yellow)}
+.subj div{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:16px;box-shadow:4px 4px 0 var(--pink)}
 .subj h4{font-family:Caveat,cursive;font-size:28px}.subj p{font-size:13px;color:#555;line-height:1.65;margin-top:6px}.subj a{font-size:12px;font-weight:900;color:var(--blue);display:inline-block;margin-top:10px}
-/* GALLERY - FIELD NOTES */
 .gallery{margin-top:26px}
 .gallery h2{font-family:Caveat,cursive;font-size:clamp(36px,5vw,46px);line-height:1}.gallery h2 span{color:var(--pink)}
 .gallery .sub{color:#777;font-size:13px;margin-top:6px}
-.collage{position:relative;margin-top:18px;background:#FFF0B8;border:2px dashed var(--ink);border-radius:16px;padding:16px;min-height:980px}
-.collage figure{position:absolute;background:#fff;border:2px solid var(--ink);padding:8px 8px 10px;box-shadow:4px 4px 0 var(--ink);cursor:grab;transition:transform .2s;width:31%}
+.collage{position:relative;margin-top:18px;background:linear-gradient(135deg,#DCEBFF,#FFE3F0);border:2px dashed var(--ink);border-radius:16px;padding:16px;min-height:1020px;overflow:hidden}
+.collage figure{position:absolute;background:#fff;border:2px solid var(--ink);padding:8px 8px 10px;box-shadow:4px 4px 0 var(--ink);cursor:grab;transition:transform .2s;width:31%;user-select:none;touch-action:none}
+.collage figure:active{cursor:grabbing}
 .collage figure:hover{transform:rotate(0deg) scale(1.03) !important;z-index:20}
-.collage figure img{width:100%;aspect-ratio:4/3.2;object-fit:cover;display:block;border:1px solid #eee}
-.collage figure figcaption{font-family:Caveat,cursive;font-size:19px;text-align:center;margin-top:6px;line-height:1.1}
+.collage figure img{width:100%;aspect-ratio:4/3.2;object-fit:cover;display:block;border:1px solid #eee;pointer-events:none}
+.collage figure figcaption{font-family:Caveat,cursive;font-size:19px;text-align:center;margin-top:6px;line-height:1.1;pointer-events:none}
 .collage .c1{left:16px;top:16px;transform:rotate(-3deg);z-index:3}
 .collage .c2{left:36%;top:44px;transform:rotate(2deg);z-index:2}
 .collage .c3{right:16px;top:16px;transform:rotate(3deg);z-index:4}
@@ -67,11 +65,15 @@ a{text-decoration:none;color:inherit}
 .collage .c7{left:16px;top:660px;transform:rotate(2deg);z-index:2}
 .collage .c8{left:36%;top:680px;transform:rotate(-3deg);z-index:3}
 .collage .c9{right:16px;top:660px;transform:rotate(1deg);z-index:2}
-.fieldnotes{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-1deg);z-index:10;max-width:260px;background:#2B2B2B;color:#fff;padding:14px 15px;border-radius:6px;box-shadow:4px 4px 0 var(--pink);text-align:center}
+.fieldnotes{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-1deg);z-index:10;max-width:260px;background:#1E2A44;color:#fff;padding:14px 15px;border-radius:6px;box-shadow:4px 4px 0 var(--pink);text-align:center;border:2px solid var(--ink)}
 .fieldnotes small{font-family:Nunito,sans-serif;font-size:9px;letter-spacing:2px;color:#FFD1E5;font-weight:900}
 .fieldnotes b{font-family:Caveat,cursive;font-size:28px;line-height:1.1;display:block;margin-top:4px}
 .fieldnotes p{font-family:Nunito,sans-serif;font-size:11px;line-height:1.5;color:#D8D8EA;margin-top:6px}
-.quest{margin-top:22px;background:var(--blue);color:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;text-align:center}.quest h3{font-family:Caveat,cursive;font-size:36px}.quest p{margin:10px 0}.quest button{background:var(--yellow);border:2px solid var(--ink);padding:12px 18px;border-radius:999px;font-weight:900;cursor:pointer}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.controls button{border:2px solid var(--ink);padding:11px 16px;border-radius:999px;font-weight:900;cursor:pointer;font-size:12px}
+.controls button.shuffle{background:var(--blue);color:#fff}
+.controls button.reset{background:#fff;color:var(--ink)}
+.quest{margin-top:22px;background:var(--blue);color:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;text-align:center}.quest h3{font-family:Caveat,cursive;font-size:36px}.quest p{margin:10px 0}.quest button{background:var(--pink);color:#fff;border:2px solid var(--ink);padding:12px 18px;border-radius:999px;font-weight:900;cursor:pointer}
 footer{text-align:center;padding:24px;font-size:12px;color:#888}
 @media(max-width:860px){
   .hero{grid-template-columns:1fr}
@@ -84,10 +86,10 @@ footer{text-align:center;padding:24px;font-size:12px;color:#888}
   .menu-btn{display:block}
   .grid2{grid-template-columns:1fr}
   .subj{grid-template-columns:1fr}
-  .overlap-notes{min-height:210px}
-  .note.n2{left:0;top:78px}
-  .note.n3{left:0;top:150px}
-  .wall{min-height:560px}
+  .profile-notes{min-height:210px}
+  .profile-notes .note.n2{left:0;top:78px}
+  .profile-notes .note.n3{left:0;top:150px}
+  .wall{min-height:620px}
   .drag{width:110px}
   .collage{min-height:0;padding:12px}
   .collage figure{position:relative;width:100% !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;transform:rotate(0deg) !important;margin-bottom:12px}
@@ -96,7 +98,7 @@ footer{text-align:center;padding:24px;font-size:12px;color:#888}
 }
 @media(max-width:420px){
   .mini-grid{grid-template-columns:1fr}
-  .wall{min-height:680px}
+  .wall{min-height:720px}
 }
 @media(min-width:1280px){
   .wrap{max-width:1180px}
@@ -112,15 +114,17 @@ footer{text-align:center;padding:24px;font-size:12px;color:#888}
 <span class="sticker">✦ STEM 12 - LIMPENGCO • 2026 ✦</span>
 <h1>hi, i'm <span>Bia!</span><br><i>welcome to my<br>little journal.</i></h1>
 <p>Hello! I'm <b>Biajoy</b>, but you can call me <b>Bia</b>. I enjoy creativity, learning new things, and making memories. I love drawing, listening to music, watching vlogs, and spending time with my friends and family. I'm still learning, growing, and working hard to achieve my dreams.</p>
-<div class="overlap-notes">
-  <div class="note n1"><small>NOTE TO SELF</small>maingay ako, pero sincere ako. promise.</div>
-  <div class="note n2"><small>SIDE QUEST</small>sponty trips > perfect plans. #YOLO</div>
-  <div class="note n3"><small>MOOD TODAY</small>mabilis magbago, pero laging curious. ✿</div>
-</div>
 <div class="pills"><span>🎧 maingay</span><span>🗺️ side quests nd sponty trips</span><span>🌦️ mabilis magbago mood</span></div>
 <div class="btns"><a class="solid" href="about.html">READ MY STORY →</a><a class="ghost" href="#gallery">SEE MY MEMORIES ↓</a></div>
 </div>
+<div>
 <div class="photo-card"><img src="dp.jpg" alt="Bia"><p>this is me — Biajoy Garde ♡</p></div>
+<div class="profile-notes">
+  <div class="note n1"><small>NOTE TO SELF</small>maingay ako, pero sincere ako. promise.</div>
+  <div class="note n2"><small>SIDE QUEST</small>sponty trips &gt; perfect plans. #YOLO</div>
+  <div class="note n3"><small>MOOD TODAY</small>mabilis magbago, pero laging curious. ✿</div>
+</div>
+</div>
 </div>
 
 <div class="strip-note"><span>✎ journal entry #01 — SHS life</span><span>★ still learning, still growing</span><span>♡ made with love + chaos</span></div>
@@ -145,48 +149,113 @@ footer{text-align:center;padding:24px;font-size:12px;color:#888}
 
 <div class="gallery" id="gallery"><h2>my gallery <span>— field notes</span></h2><p class="sub">Not arranged in a straight line, because memories are not either. These are my Field Notes — overlapping, honest, and a little messy. <b>Photos 1 to 12.</b></p>
 <div class="collage" id="collage">
-<figure class="c1"><img src="1.jpg" alt="CPAR Mixed Media Film"><figcaption>CPAR Mixed Media Film</figcaption></figure>
-<figure class="c2"><img src="2.jpg" alt="EmTech Hands-On"><figcaption>EmTech Hands-On</figcaption></figure>
-<figure class="c3"><img src="3.jpg" alt="EmTech Hands-On"><figcaption>EmTech Hands-On</figcaption></figure>
+<figure class="c1" data-x="16" data-y="16"><img src="1.jpg" alt="CPAR Mixed Media Film"><figcaption>CPAR Mixed Media Film</figcaption></figure>
+<figure class="c2" data-x="36" data-y="44"><img src="2.jpg" alt="EmTech Hands-On"><figcaption>EmTech Hands-On</figcaption></figure>
+<figure class="c3" data-x="68" data-y="16"><img src="3.jpg" alt="EmTech Hands-On"><figcaption>EmTech Hands-On</figcaption></figure>
 <div class="fieldnotes"><small>FIELD NOTES • SHS LIFE</small><b>She collects moments, not just photos.</b><p>Bia believes that every memory, whether loud or quiet, deserves to be remembered with honesty.</p></div>
-<figure class="c4"><img src="4.jpg" alt="Practical Research 2 Pre-Oral Defense"><figcaption>Practical Research 2 Pre-Oral Defense</figcaption></figure>
-<figure class="c5"><img src="5.jpg" alt="Teachers Day"><figcaption>Teachers Day</figcaption></figure>
-<figure class="c6"><img src="6.jpg" alt="Intramurals Day 1"><figcaption>Intramurals Day 1</figcaption></figure>
-<figure class="c7"><img src="7.jpg" alt="Intramurals 2026 Day 1"><figcaption>Intramurals 2026 Day 1</figcaption></figure>
-<figure class="c8"><img src="8.jpg" alt="Intramurals 2026 Day 1"><figcaption>Intramurals 2026 Day 1</figcaption></figure>
-<figure class="c9"><img src="9.jpg" alt="H.O.P.E 2 Cha-Cha Dance"><figcaption>H.O.P.E 2 Cha-Cha Dance</figcaption></figure>
-<figure class="c1" style="top:auto;bottom:16px;left:36%;transform:rotate(-2deg)"><img src="10.jpg" alt="Practical Research 2 Title Defense Presentation"><figcaption>Practical Research 2 Title Defense Presentation</figcaption></figure>
-<figure class="c2" style="top:auto;bottom:16px;left:auto;right:16px;transform:rotate(2deg)"><img src="11.jpg" alt="UCSP Jingle Performance Task"><figcaption>UCSP Jingle Performance Task</figcaption></figure>
-<figure class="c3" style="top:auto;bottom:16px;left:16px;transform:rotate(1deg)"><img src="12.jpg" alt="UCSP Jingle Performance Task"><figcaption>UCSP Jingle Performance Task</figcaption></figure>
+<figure class="c4" data-x="16" data-y="340"><img src="4.jpg" alt="Practical Research 2 Pre-Oral Defense"><figcaption>Practical Research 2 Pre-Oral Defense</figcaption></figure>
+<figure class="c5" data-x="36" data-y="360"><img src="5.jpg" alt="Teachers Day"><figcaption>Teachers Day</figcaption></figure>
+<figure class="c6" data-x="68" data-y="340"><img src="6.jpg" alt="Intramurals Day 1"><figcaption>Intramurals Day 1</figcaption></figure>
+<figure class="c7" data-x="16" data-y="660"><img src="7.jpg" alt="Intramurals 2026 Day 1"><figcaption>Intramurals 2026 Day 1</figcaption></figure>
+<figure class="c8" data-x="36" data-y="680"><img src="8.jpg" alt="Intramurals 2026 Day 1"><figcaption>Intramurals 2026 Day 1</figcaption></figure>
+<figure class="c9" data-x="68" data-y="660"><img src="9.jpg" alt="H.O.P.E 2 Cha-Cha Dance"><figcaption>H.O.P.E 2 Cha-Cha Dance</figcaption></figure>
+<figure class="c1" style="top:auto;bottom:16px;left:36%;transform:rotate(-2deg)" data-x="36" data-y="820"><img src="10.jpg" alt="Practical Research 2 Title Defense Presentation"><figcaption>Practical Research 2 Title Defense Presentation</figcaption></figure>
+<figure class="c2" style="top:auto;bottom:16px;left:auto;right:16px;transform:rotate(2deg)" data-x="68" data-y="820"><img src="11.jpg" alt="UCSP Jingle Performance Task"><figcaption>UCSP Jingle Performance Task</figcaption></figure>
+<figure class="c3" style="top:auto;bottom:16px;left:16px;transform:rotate(1deg)" data-x="16" data-y="820"><img src="12.jpg" alt="UCSP Jingle Performance Task"><figcaption>UCSP Jingle Performance Task</figcaption></figure>
 </div>
+<div class="controls"><button class="shuffle" onclick="shuffleGallery()">↻ SHUFFLE FIELD NOTES</button><button class="reset" onclick="resetGallery()">RESET LAYOUT</button></div>
 </div>
 
 <div class="wall" id="wall"><h3>📌 drag my photo wall! <span style="font-family:Nunito,sans-serif;font-size:11px;font-weight:900;color:var(--pink)">• PHOTOS 13 TO 22</span></h3><p>Drag the photos anywhere you like. That is how my journal really looks — messy, but I arranged it myself. Haha.</p>
-<div class="drag" style="left:18px;top:96px"><img src="13.jpg"><span>H.O.P.E 2 TikTok Video Performance Task</span></div>
-<div class="drag" style="left:168px;top:116px;transform:rotate(3deg)"><img src="14.jpg"><span>NAT Review</span></div>
-<div class="drag" style="left:318px;top:96px;transform:rotate(-3deg)"><img src="15.jpg"><span>B.A.G.S: Be Aware & Get Seen by LSHS Medical Clinic Team</span></div>
-<div class="drag" style="left:478px;top:126px"><img src="16.jpg"><span>B.A.G.S: Be Aware & Get Seen by LSHS Medical Clinic Team</span></div>
-<div class="drag" style="left:38px;top:286px;transform:rotate(-2deg)"><img src="17.jpg"><span>Memory 17</span></div>
-<div class="drag" style="left:198px;top:306px;transform:rotate(2deg)"><img src="18.jpg"><span>Memory 18</span></div>
-<div class="drag" style="left:348px;top:286px;transform:rotate(1deg)"><img src="19.jpg"><span>Memory 19</span></div>
-<div class="drag" style="left:498px;top:316px;transform:rotate(-3deg)"><img src="20.jpg"><span>Memory 20</span></div>
-<div class="drag" style="left:108px;top:476px;transform:rotate(2deg)"><img src="21.jpg"><span>IPHP Project SOW (Seeds of Wisdom)</span></div>
-<div class="drag" style="left:308px;top:496px;transform:rotate(-2deg)"><img src="22.jpg"><span>CPAR Found Objects Photo Vlog</span></div>
+<div class="drag" data-ox="18" data-oy="96"><img src="13.jpg"><span>H.O.P.E 2 TikTok Video Performance Task</span></div>
+<div class="drag" data-ox="168" data-oy="116" style="left:168px;top:116px;transform:rotate(3deg)"><img src="14.jpg"><span>NAT Review</span></div>
+<div class="drag" data-ox="318" data-oy="96" style="left:318px;top:96px;transform:rotate(-3deg)"><img src="15.jpg"><span>B.A.G.S: Be Aware &amp; Get Seen by LSHS Medical Clinic Team</span></div>
+<div class="drag" data-ox="478" data-oy="126" style="left:478px;top:126px"><img src="16.jpg"><span>B.A.G.S: Be Aware &amp; Get Seen by LSHS Medical Clinic Team</span></div>
+<div class="drag" data-ox="38" data-oy="286" style="left:38px;top:286px;transform:rotate(-2deg)"><img src="17.jpg"><span>Memory 17</span></div>
+<div class="drag" data-ox="198" data-oy="306" style="left:198px;top:306px;transform:rotate(2deg)"><img src="18.jpg"><span>Memory 18</span></div>
+<div class="drag" data-ox="348" data-oy="286" style="left:348px;top:286px;transform:rotate(1deg)"><img src="19.jpg"><span>Memory 19</span></div>
+<div class="drag" data-ox="498" data-oy="316" style="left:498px;top:316px;transform:rotate(-3deg)"><img src="20.jpg"><span>Memory 20</span></div>
+<div class="drag" data-ox="108" data-oy="476" style="left:108px;top:476px;transform:rotate(2deg)"><img src="21.jpg"><span>IPHP Project SOW (Seeds of Wisdom)</span></div>
+<div class="drag" data-ox="308" data-oy="496" style="left:308px;top:496px;transform:rotate(-2deg)"><img src="22.jpg"><span>CPAR Found Objects Photo Vlog</span></div>
 </div>
+<div class="controls"><button class="shuffle" onclick="shuffleWall()">↻ SHUFFLE WALL</button><button class="reset" onclick="resetWall()">RESET WALL</button></div>
 <p style="font-size:11px;color:#999;margin-top:8px;text-align:center">Files: dp.jpg for profile + 1.jpg to 22.jpg for gallery. Palitan mo lang yung caption ng 17-20 pag nasend mo na yung totoo.</p>
 
 <div class="quest"><h3>🎲 side quest generator</h3><p id="questText">Click it — this might be your next sponty trip.</p><button onclick="newQuest()">GIVE ME A SIDE QUEST →</button></div>
 </div>
-<footer>© 2026 Biajoy Garde • Bia's Journal • All Rights Reserved • <a href="community.html">Community & Contact</a></footer>
+<footer>© 2026 Biajoy Garde • Bia's Journal • All Rights Reserved • <a href="community.html">Community &amp; Contact</a></footer>
 <script>
 var quests=["Take a photo walk today — 10 photos only, no filter.","Draw anything — just 10 minutes.","Make a camping playlist: 5 songs, no skipping.","Text a friend you have not talked to in a while.","Try a new vlog idea — film even just 30 seconds.","Go on a side quest: buy a snack you have never tried.","Edit one old photo and make it cinematic.","Go swimming — even just in your mind for now. Haha."];
 function newQuest(){document.getElementById('questText').textContent=quests[Math.floor(Math.random()*quests.length)];}
-document.querySelectorAll('.drag').forEach(function(el){let x=0,y=0,sx=0,sy=0,dragging=false;function start(e){dragging=true;const p=e.touches?e.touches[0]:e;sx=p.clientX-x;sy=p.clientY-y;el.style.zIndex=10;}function move(e){if(!dragging)return;const p=e.touches?e.touches[0]:e;x=p.clientX-sx;y=p.clientY-sy;el.style.left=x+'px';el.style.top=y+'px';}function end(){dragging=false;}el.addEventListener('mousedown',start);window.addEventListener('mousemove',move);window.addEventListener('mouseup',end);el.addEventListener('touchstart',start,{passive:true});window.addEventListener('touchmove',move,{passive:true});window.addEventListener('touchend',end);});
-document.querySelectorAll('.collage figure').forEach(function(f){
-  let dx=0,dy=0,sx=0,sy=0,drag=false;
-  f.addEventListener('mousedown',function(e){ if(window.innerWidth<760) return; drag=true; var r=f.getBoundingClientRect(); var p=f.parentElement.getBoundingClientRect(); sx=e.clientX; sy=e.clientY; dx=r.left-p.left; dy=r.top-p.top; f.style.zIndex=20; });
-  document.addEventListener('mousemove',function(e){ if(!drag) return; f.style.left=(dx+(e.clientX-sx))+'px'; f.style.top=(dy+(e.clientY-sy))+'px'; f.style.right='auto'; f.style.bottom='auto'; });
-  document.addEventListener('mouseup',function(){ drag=false; });
-});
+function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
+function makeDraggable(el,container){
+  var dragging=false, startX=0, startY=0, startLeft=0, startTop=0;
+  el.addEventListener('pointerdown',function(e){
+    if(window.innerWidth<760) return;
+    dragging=true;
+    el.setPointerCapture(e.pointerId);
+    var r=el.getBoundingClientRect();
+    var c=container.getBoundingClientRect();
+    startX=e.clientX; startY=e.clientY;
+    startLeft=r.left-c.left; startTop=r.top-c.top;
+    el.style.zIndex=30;
+    el.style.left=startLeft+'px'; el.style.top=startTop+'px';
+    el.style.right='auto'; el.style.bottom='auto';
+  });
+  el.addEventListener('pointermove',function(e){
+    if(!dragging) return;
+    var c=container.getBoundingClientRect();
+    var maxX=c.width-el.offsetWidth-8;
+    var maxY=c.height-el.offsetHeight-8;
+    var nx=clamp(startLeft+(e.clientX-startX),0,Math.max(0,maxX));
+    var ny=clamp(startTop+(e.clientY-startY),60,Math.max(60,maxY));
+    el.style.left=nx+'px'; el.style.top=ny+'px';
+  });
+  function end(){ dragging=false; el.style.zIndex=10; }
+  el.addEventListener('pointerup',end);
+  el.addEventListener('pointercancel',end);
+}
+var wall=document.getElementById('wall');
+document.querySelectorAll('.wall .drag').forEach(function(el){ makeDraggable(el,wall); });
+var collage=document.getElementById('collage');
+document.querySelectorAll('.collage figure').forEach(function(el){ makeDraggable(el,collage); });
+function shuffleWall(){
+  var items=document.querySelectorAll('.wall .drag');
+  items.forEach(function(el){
+    var maxX=Math.max(10,wall.clientWidth-el.offsetWidth-16);
+    var maxY=Math.max(100,wall.clientHeight-el.offsetHeight-16);
+    var x=Math.floor(Math.random()*maxX);
+    var y=90+Math.floor(Math.random()*Math.max(10,maxY-90));
+    el.style.left=x+'px'; el.style.top=y+'px';
+    el.style.transform='rotate('+Math.floor(Math.random()*11-5)+'deg)';
+  });
+}
+function resetWall(){
+  document.querySelectorAll('.wall .drag').forEach(function(el){
+    el.style.left=el.getAttribute('data-ox')+'px';
+    el.style.top=el.getAttribute('data-oy')+'px';
+    el.style.transform='rotate(0deg)';
+  });
+  var first=document.querySelector('.wall .drag');
+  if(first) first.style.transform='rotate(0deg)';
+}
+function shuffleGallery(){
+  var items=document.querySelectorAll('.collage figure');
+  items.forEach(function(el){
+    var maxX=Math.max(10,collage.clientWidth-el.offsetWidth-16);
+    var maxY=Math.max(100,collage.clientHeight-el.offsetHeight-16);
+    var x=Math.floor(Math.random()*maxX);
+    var y=Math.floor(Math.random()*maxY);
+    el.style.left=x+'px'; el.style.top=y+'px';
+    el.style.right='auto'; el.style.bottom='auto';
+    el.style.transform='rotate('+Math.floor(Math.random()*11-5)+'deg)';
+  });
+}
+function resetGallery(){
+  document.querySelectorAll('.collage figure').forEach(function(el){
+    el.style.left=''; el.style.top=''; el.style.right=''; el.style.bottom=''; el.style.transform='';
+  });
+  location.reload();
+}
 </script>
 </body></html>
