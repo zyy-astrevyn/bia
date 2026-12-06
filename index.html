@@ -10,7 +10,6 @@ html{scroll-behavior:smooth}
 body{font-family:Nunito,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 img{max-width:100%;display:block}
-/* HEADER + NAV */
 header{position:sticky;top:0;z-index:100;background:rgba(255,248,238,.97);backdrop-filter:blur(8px);border-bottom:2px dashed var(--blue);display:flex;justify-content:space-between;align-items:center;padding:12px 18px;gap:10px}
 .logo{font-family:Caveat,cursive;font-size:30px;font-weight:700;line-height:1}.logo span{color:var(--pink)}
 nav{display:flex;gap:6px;flex-wrap:wrap}
@@ -36,6 +35,19 @@ nav a.active,nav a:hover{background:var(--blue);color:#fff}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px;box-shadow:5px 5px 0 var(--lpink)}
 .card h3{font-family:Caveat,cursive;font-size:32px}
+/* MUSIC PLAYER */
+.music{display:flex;gap:14px;align-items:center;margin-top:12px}
+.music .cover{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--pink));display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;animation:spin 6s linear infinite;animation-play-state:paused}
+.music .cover.playing{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.music-info{flex:1;min-width:0}
+.music-info b{font-size:14px;display:block}
+.music-info span{font-size:12px;color:#777}
+.play-btn{border:2px solid var(--ink);background:var(--pink);color:#fff;padding:11px 16px;border-radius:999px;font-weight:900;cursor:pointer;font-size:13px;white-space:nowrap;flex-shrink:0}
+.play-btn.paused{background:#fff;color:var(--ink)}
+.progress{height:6px;background:#eee;border-radius:999px;margin-top:10px;overflow:hidden}
+.progress-bar{height:100%;width:0%;background:var(--pink);transition:width .3s}
+.time-row{display:flex;justify-content:space-between;font-size:11px;color:#999;margin-top:4px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 .mini{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px;box-shadow:4px 4px 0 var(--lblue)}
 .mini .tag{font-size:10px;font-weight:900;letter-spacing:1px;color:var(--pink)}
@@ -49,7 +61,6 @@ nav a.active,nav a:hover{background:var(--blue);color:#fff}
 .collage figcaption{font-family:Caveat,cursive;font-size:19px;text-align:center;margin-top:6px}
 .fieldnotes{grid-column:1/-1;background:#1E2A44;color:#fff;padding:16px;border-radius:8px;text-align:center;border:2px solid var(--ink);max-width:560px;margin:auto;width:100%}
 .fieldnotes b{font-family:Caveat,cursive;font-size:28px;display:block}.fieldnotes p{font-size:12px;color:#D8D8EA}
-/* WALL - draggable pati sa phone */
 .wall{margin-top:22px;background:#fff;border:2px dashed var(--blue);border-radius:18px;padding:16px;position:relative;min-height:720px;overflow:hidden;touch-action:none}
 .wall h3{font-family:Caveat,cursive;font-size:30px}.wall>p{font-size:12px;color:#888}
 .drag{position:absolute;width:132px;background:#fff;border:2px solid var(--ink);padding:6px;cursor:grab;box-shadow:4px 4px 0 var(--pink);z-index:2;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -59,7 +70,6 @@ nav a.active,nav a:hover{background:var(--blue);color:#fff}
 .controls button{border:2px solid var(--ink);padding:11px 16px;border-radius:999px;font-weight:900;cursor:pointer}.controls .shuffle{background:var(--blue);color:#fff}
 .quest{margin-top:22px;background:var(--blue);color:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;text-align:center}.quest h3{font-family:Caveat,cursive;font-size:34px}.quest button{background:var(--pink);color:#fff;border:2px solid var(--ink);padding:12px 18px;border-radius:999px;font-weight:900;cursor:pointer;margin-top:10px}
 footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height:1.6}
-/* TABLET */
 @media(max-width:900px){
   .wrap{max-width:720px}
   .hero{grid-template-columns:1fr;gap:22px;text-align:center}
@@ -69,7 +79,6 @@ footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height
   .grid2,.grid3,.subj,.collage{grid-template-columns:1fr 1fr}
   .wall{min-height:980px}
 }
-/* PHONE - NAV FIX + DRAG FIX */
 @media(max-width:600px){
   header{padding:10px 12px}
   .logo{font-size:24px}
@@ -99,6 +108,7 @@ footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height
 <div class="wrap">
 <div class="hero">
 <div class="hero-text">
+<span class="badge">✦ STEM 12 - LIMPENGCO • 2026 ✦</span>
 <h1>hi, i'm <span>Bia!</span><br><i>welcome to my<br>little journal.</i></h1>
 <p>Hello! I'm <b>Biajoy</b>, but you can call me <b>Bia</b>. I enjoy creativity, learning new things, and making memories. I love drawing, listening to music, watching vlogs, and spending time with my friends and family. I'm still learning, growing, and working hard to achieve my dreams.</p>
 <div class="btns"><a class="solid" href="about.html">READ MY STORY →</a><a class="ghost" href="#gallery">SEE MY MEMORIES ↓</a></div>
@@ -107,7 +117,19 @@ footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height
 </div>
 <div class="strip"><span>✎ journal entry #01 — SHS life</span><span>★ still learning, still growing</span><span>♡ made with love + chaos</span></div>
 <div class="grid2">
-<div class="card"><h3>now playing 🎵</h3><p style="font-size:13px;color:#777">The song that keeps repeating in my head.</p><p style="margin-top:10px"><b>Matilda — Harry Styles</b><br><span style="font-size:12px;color:#777">“You can let it go, you can throw a party full of everyone you know.”</span></p><p style="margin-top:10px"><a href="https://open.spotify.com/search/matilda%20harry%20styles" target="_blank" style="font-weight:900;color:var(--blue)">▶ PLAY ON SPOTIFY</a></p></div>
+<div class="card">
+<h3>now playing 🎵</h3>
+<p style="font-size:13px;color:#777">The song that keeps repeating in my head.</p>
+<div class="music">
+<div class="cover" id="cover">🎧</div>
+<div class="music-info"><b>Matilda — Harry Styles</b><span id="songStatus">Paused • Tap Play to repeat</span></div>
+<button class="play-btn paused" id="playBtn" onclick="toggleSong()">▶ PLAY</button>
+</div>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+<div class="time-row"><span id="curTime">0:00</span><span id="durTime">0:00</span></div>
+<p style="font-size:12px;color:#888;margin-top:10px">“You can let it go, you can throw a party full of everyone you know.” — for the days that need a hug.</p>
+<audio id="biaSong" src="matilda.mp3" loop preload="auto"></audio>
+</div>
 <div class="card"><h3>what makes me <span style="color:var(--blue)">happy?</span></h3><p style="margin-top:8px">Drawing. Music. Cameras. Vehicles. Gadgets. Camping. Swimming. Photography. Online games. Vlogs. Side quests. <b>#YOLO</b></p><p style="font-family:Caveat,cursive;font-size:22px;margin-top:8px">— my life is full of colors, I promise.</p></div>
 </div>
 <div class="grid3">
@@ -153,28 +175,34 @@ footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height
 </div>
 <footer>© 2026 Biajoy Garde • Bia's Journal • All Rights Reserved • <a href="community.html">Community &amp; Contact</a></footer>
 <script>
-var quests=["Take a photo walk today — 10 photos only, no filter.","Draw anything — just 10 minutes.","Make a camping playlist: 5 songs, no skipping.","Text a friend you have not talked to in a while.","Try a new vlog idea — film even just 30 seconds.","Go on a side quest: buy a snack you have never tried.","Edit one old photo and make it cinematic.","Go swimming — even just in your mind for now. Haha."];
-function newQuest(){document.getElementById('questText').textContent=quests[Math.floor(Math.random()*quests.length)];}
-function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
-var wall=document.getElementById('wall');
-document.querySelectorAll('.wall .drag').forEach(function(el){
-  var drag=false,sx=0,sy=0,sl=0,st=0;
-  el.addEventListener('pointerdown',function(e){
-    drag=true;el.setPointerCapture(e.pointerId);
-    var r=el.getBoundingClientRect(),c=wall.getBoundingClientRect();
-    sx=e.clientX;sy=e.clientY;sl=r.left-c.left;st=r.top-c.top;el.style.zIndex=30;
-  });
-  el.addEventListener('pointermove',function(e){
-    if(!drag)return;
-    var c=wall.getBoundingClientRect();
-    var mx=c.width-el.offsetWidth-4,my=c.height-el.offsetHeight-4;
-    el.style.left=clamp(sl+(e.clientX-sx),4,Math.max(4,mx))+'px';
-    el.style.top=clamp(st+(e.clientY-sy),70,Math.max(70,my))+'px';
-  });
-  function end(){drag=false;el.style.zIndex=2;}
-  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+var song=document.getElementById('biaSong');
+var playBtn=document.getElementById('playBtn');
+var songStatus=document.getElementById('songStatus');
+var cover=document.getElementById('cover');
+var progressBar=document.getElementById('progressBar');
+var curTime=document.getElementById('curTime');
+var durTime=document.getElementById('durTime');
+song.loop=true;
+function fmt(s){if(!isFinite(s))return '0:00';var m=Math.floor(s/60);var sec=Math.floor(s%60);return m+':'+(sec<10?'0':'')+sec;}
+function toggleSong(){
+  if(song.paused){
+    song.play();
+    playBtn.textContent='⏸ PAUSE';
+    playBtn.classList.remove('paused');
+    songStatus.textContent='Now Playing • On Repeat 🔁';
+    cover.classList.add('playing');
+  }else{
+    song.pause();
+    playBtn.textContent='▶ PLAY';
+    playBtn.classList.add('paused');
+    songStatus.textContent='Paused • Tap Play to repeat';
+    cover.classList.remove('playing');
+  }
+}
+song.addEventListener('timeupdate',function(){
+  if(song.duration){progressBar.style.width=(song.currentTime/song.duration*100)+'%';}
+  curTime.textContent=fmt(song.currentTime);
+  durTime.textContent=fmt(song.duration);
 });
-function shuffleWall(){document.querySelectorAll('.wall .drag').forEach(function(el){var mx=Math.max(10,wall.clientWidth-el.offsetWidth-16),my=Math.max(100,wall.clientHeight-el.offsetHeight-16);el.style.left=Math.floor(Math.random()*mx)+'px';el.style.top=(90+Math.floor(Math.random()*Math.max(10,my-90)))+'px';});}
-function resetWall(){document.querySelectorAll('.wall .drag').forEach(function(el){el.style.left=el.dataset.ox+'px';el.style.top=el.dataset.oy+'px';});}
-</script>
-</body></html>
+song.addEventListener('ended',function(){song.currentTime=0;song.play();});
+var quests=["Take a photo walk today — 10 photos
