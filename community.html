@@ -1,7 +1,85 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Community & Contact — Bia's Journal</title><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
-<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Nunito,Arial,sans-serif;background:#FFF8EE;color:#2B2B2B;line-height:1.7}a{text-decoration:none;color:inherit}header{position:sticky;top:0;background:rgba(255,248,238,.97);border-bottom:2px dashed #3B82F6;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;flex-wrap:wrap;gap:10px}.logo{font-family:Caveat,cursive;font-size:30px;font-weight:700}.logo span{color:#FF7EB6}nav{display:flex;gap:6px;flex-wrap:wrap}nav a{font-size:11px;font-weight:900;padding:8px 12px;border-radius:999px}nav a.active,nav a:hover{background:#3B82F6;color:#fff}.wrap{max-width:860px;margin:auto;padding:24px 16px 40px}.card{background:#fff;border:2px solid #2B2B2B;border-radius:18px;padding:22px;box-shadow:5px 5px 0 #FFE3F0;margin-bottom:16px}h1{font-family:Caveat,cursive;font-size:52px;line-height:1}h2{font-family:Caveat,cursive;font-size:32px}input,textarea{width:100%;padding:12px;margin-bottom:10px;border:1px solid #ddd;border-radius:8px}button{background:#FF7EB6;color:#fff;border:2px solid #2B2B2B;padding:12px;border-radius:999px;font-weight:900;width:100%;cursor:pointer}footer{text-align:center;padding:20px;font-size:12px;color:#888}</style></head><body>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Community & Contact — Bia's Journal</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#3B82F6;--pink:#FF7EB6;--paper:#FFF8EE;--ink:#2B2B2B;--lblue:#DCEBFF;--lpink:#FFE3F0}
+body{font-family:Nunito,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:50;background:rgba(255,248,238,.97);border-bottom:2px dashed var(--blue);display:flex;justify-content:space-between;align-items:center;padding:12px 18px;flex-wrap:wrap;gap:10px}
+.logo{font-family:Caveat,cursive;font-size:30px;font-weight:700}.logo span{color:var(--pink)}
+nav{display:flex;gap:6px;flex-wrap:wrap} nav a{font-size:11px;font-weight:900;padding:8px 12px;border-radius:999px} nav a.active,nav a:hover{background:var(--blue);color:#fff}
+.wrap{max-width:1060px;margin:auto;padding:22px 16px 40px}
+.badge{display:inline-block;background:var(--lpink);border:2px solid var(--ink);padding:6px 12px;font-size:12px;font-weight:900;transform:rotate(-1deg)}
+h1{font-family:Caveat,cursive;font-size:clamp(44px,6vw,64px);line-height:1;margin:14px 0 6px} h1 span{color:var(--pink)}
+.sub{color:#777;font-size:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:center;margin-top:18px}
+.hero-text{display:flex;flex-direction:column;justify-content:center}
+.hero-text p{color:#555;margin-top:10px}
+.btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}.btns a{padding:12px 18px;border-radius:999px;font-weight:900;font-size:13px;border:2px solid var(--ink)}.btns a.solid{background:var(--pink);color:#fff}.btns a.ghost{background:#fff}
+.photo{background:#fff;border:2px solid var(--ink);padding:12px;box-shadow:6px 6px 0 var(--blue);transform:rotate(1.5deg);width:100%}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.photo p{font-family:Caveat,cursive;font-size:24px;text-align:center;margin-top:8px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;box-shadow:5px 5px 0 var(--lpink);margin-top:16px}
+.card h2{font-family:Caveat,cursive;font-size:32px}.card h2 span{color:var(--blue)}
+.classmates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.classmates a{background:#FFF8EE;border:2px solid var(--ink);border-radius:14px;padding:14px;display:block;box-shadow:3px 3px 0 var(--lblue)}
+.classmates a b{font-size:14px;display:block}.classmates a span{font-size:12px;color:var(--blue);font-weight:900}
+.classmates a p{font-size:12px;color:#999;margin-top:4px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.contact-grid a{background:#FFF8EE;border:2px solid var(--ink);border-radius:14px;padding:14px;display:block;box-shadow:3px 3px 0 var(--lpink)}
+.contact-grid b{font-size:14px}.contact-grid span{font-size:12px;color:#555;display:block;margin-top:2px}
+form{margin-top:14px} input,textarea{width:100%;padding:12px;margin-bottom:10px;border:2px solid var(--ink);border-radius:10px;font-family:Nunito,sans-serif;font-size:14px} textarea{min-height:110px;resize:vertical}
+form button{background:var(--pink);color:#fff;border:2px solid var(--ink);padding:12px;border-radius:999px;font-weight:900;width:100%;cursor:pointer;font-size:14px}
+.quote{background:#1E2A44;color:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;text-align:center;margin-top:16px;box-shadow:5px 5px 0 var(--pink)}
+.quote b{font-family:Caveat,cursive;font-size:28px;display:block}.quote p{font-size:12px;color:#D8D8EA;margin-top:6px}
+footer{text-align:center;padding:24px;font-size:12px;color:#888}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.photo{max-width:340px;margin:auto}.classmates,.contact-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.btns{flex-direction:column}.btns a{text-align:center}}
+</style></head><body>
 <header><div class="logo">bia's <span>journal</span> ✎</div><nav><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="community.html" class="active">COMMUNITY & CONTACT</a></nav></header>
-<div class="wrap"><h1>community & contact ♡</h1>
-<div class="card"><h2>Community — My Classmates</h2><ol style="padding-left:18px;line-height:2"><li>Classmate 1 — [Website Link]</li><li>Classmate 2 — [Website Link]</li><li>Classmate 3 — [Website Link]</li><li>Classmate 4 — [Website Link]</li><li>Classmate 5 — [Website Link]</li></ol><p style="font-size:12px;color:#999">TODO: Palitan mo ng totoong names + links ng 5 classmates ni Bia.</p></div>
-<div class="card"><h2>Contact Me</h2><form action="mailto:EMAIL-NI-BIA@gmail.com" method="post" enctype="text/plain"><input type="text" name="Name" placeholder="Your Name" required><input type="email" name="Email" placeholder="Your Email" required><textarea name="Message" placeholder="Your message..." required></textarea><button type="submit">SEND MESSAGE</button></form><p style="margin-top:12px"><b>Email:</b> EMAIL-NI-BIA@gmail.com<br><b>Facebook / Instagram:</b> [Link ni Bia]</p></div>
-</div><footer>© 2026 Biajoy Garde • Bia's Journal • All Rights Reserved • Do not copy or reuse content without permission.</footer></body></html>
+
+<div class="wrap">
+<span class="badge">✦ COMMUNITY & CONTACT • STEM 12 - LIMPENGCO ✦</span>
+<div class="hero">
+<div class="hero-text">
+<h1>community <span>& contact ♡</span></h1>
+<p>Thank you for visiting my journal! Gusto kong makilala nila ako kung ano interests ko, and experiences. Sana magustuhan nila portfolio ko at makita kung gaano karaming memories and learnings ang naging part ng SHS life ko.</p>
+<div class="btns"><a class="solid" href="mailto:biajoy843@gmail.com">SEND ME AN EMAIL →</a><a class="ghost" href="#classmates">SEE MY CLASSMATES ↓</a></div>
+</div>
+<div class="photo"><img src="dp.jpg" alt="Bia"><p>say hi — Biajoy Garde ♡</p></div>
+</div>
+
+<div class="card" id="classmates"><h2>my <span>classmates</span></h2><p style="font-size:13px;color:#777;margin-top:4px">Check out their portfolios too!</p>
+<div class="classmates">
+<a href="#" target="_blank"><b>1. Classmate 1</b><span>VISIT WEBSITE →</span><p>TODO: Palitan ng name + link ni Bia</p></a>
+<a href="#" target="_blank"><b>2. Classmate 2</b><span>VISIT WEBSITE →</span><p>TODO: Palitan ng name + link ni Bia</p></a>
+<a href="#" target="_blank"><b>3. Classmate 3</b><span>VISIT WEBSITE →</span><p>TODO: Palitan ng name + link ni Bia</p></a>
+<a href="#" target="_blank"><b>4. Classmate 4</b><span>VISIT WEBSITE →</span><p>TODO: Palitan ng name + link ni Bia</p></a>
+<a href="#" target="_blank"><b>5. Classmate 5</b><span>VISIT WEBSITE →</span><p>TODO: Palitan ng name + link ni Bia</p></a>
+</div>
+</div>
+
+<div class="card"><h2>contact <span>me</span></h2>
+<div class="contact-grid">
+<a href="mailto:biajoy843@gmail.com"><b>📧 Email</b><span>biajoy843@gmail.com</span></a>
+<a href="https://www.facebook.com/share/1E6h3JQh5W/?mibextid=wwXIfr" target="_blank"><b>📘 Facebook</b><span>Biajoy Garde — Visit Profile →</span></a>
+<a href="https://www.instagram.com/regondolabiaaa" target="_blank"><b>📸 Instagram</b><span>@regondolabiaaa — Follow →</span></a>
+<a href="index.html"><b>✎ Bia's Journal</b><span>Back to Home →</span></a>
+</div>
+
+<form action="mailto:biajoy843@gmail.com" method="post" enctype="text/plain">
+<input type="text" name="Name" placeholder="Your Name" required>
+<input type="email" name="Email" placeholder="Your Email" required>
+<textarea name="Message" placeholder="Your message for Bia..." required></textarea>
+<button type="submit">SEND MESSAGE →</button>
+</form>
+<p style="font-size:12px;color:#999;margin-top:10px;text-align:center">This form will open your email app to send a message to Bia.</p>
+</div>
+
+<div class="quote"><b>“thanks for reading my journal!”</b><p>— Biajoy Garde • STEM 12 - LIMPENGCO</p></div>
+</div>
+
+<footer>© 2026 Biajoy Garde • Bia's Journal • All Rights Reserved • Do not copy or reuse content without permission.</footer>
+</body></html>
