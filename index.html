@@ -1,283 +1,173 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BIA'S WORLD | Biajoy Garde</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIA'S JOURNAL — Biajoy Garde</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  :root{--cream:#FBF6EE;--white:#FFFFFF;--ink:#14141F;--muted:#5E5E72;--line:#E8DDD0;--blue:#3A8DFF;--pink:#FF5FA8;--grad:linear-gradient(90deg,#3A8DFF,#FF5FA8);--dark:#0A0A16}
-  body{font-family:Georgia,serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.6}
-  a{text-decoration:none;color:inherit}
-  img{display:block;max-width:100%}
-  .top{position:sticky;top:0;z-index:50;background:rgba(251,246,238,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px clamp(14px,3vw,26px)}
-  .top .brand{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(18px,2.4vw,24px);letter-spacing:1px;white-space:nowrap}
-  .top .brand span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-  .top nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-  .top nav a{font-family:Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--muted);white-space:nowrap}
-  .top nav a.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .top nav a:hover{border-color:var(--pink);color:var(--pink)}
-  .menu-btn{display:none}
-  .mobile-menu{display:none;border-top:1px solid var(--line);background:var(--cream);padding:10px 14px}
-  .mobile-menu.open{display:block}
-  .mobile-menu a{display:block;font-family:Arial,sans-serif;font-weight:800;font-size:13px;padding:12px 6px;border-bottom:1px solid var(--line)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,3vw,26px)}
-  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(18px,3vw,36px);align-items:center;padding:clamp(22px,4vw,42px) 0 clamp(18px,3vw,28px)}
-  .hero .kicker{font-family:Arial,sans-serif;font-size:10px;font-weight:900;letter-spacing:2.5px;color:var(--pink);border:1px solid #FFD1E5;background:#FFF0F7;display:inline-block;padding:7px 11px;border-radius:999px}
-  .hero h1{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(42px,7vw,76px);line-height:.92;letter-spacing:-.5px;margin-top:14px;text-transform:uppercase}
-  .hero h1 em{font-family:Georgia,serif;font-weight:400;text-transform:none;font-size:.62em;letter-spacing:0}
-  .hero h1 span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-  .hero .lead{font-family:Arial,sans-serif;font-size:clamp(13px,1.6vw,15px);color:var(--muted);line-height:1.8;margin-top:14px;max-width:520px}
-  .hero .lead b{color:var(--ink)}
-  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
-  .btn-story{font-family:Arial,sans-serif;background:var(--grad);color:#fff;border:none;padding:14px 22px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:1px;cursor:pointer;box-shadow:0 10px 24px rgba(255,95,168,.28);display:inline-flex;align-items:center;gap:8px}
-  .btn-story:hover{transform:translateY(-1px)}
-  .btn-memories{font-family:Arial,sans-serif;background:transparent;color:var(--ink);border:none;padding:14px 4px;font-size:12px;font-weight:900;letter-spacing:1.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border-bottom:2px solid var(--ink)}
-  .btn-memories i{width:28px;height:28px;border:1.5px solid var(--ink);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
-  .btn-memories:hover{color:var(--pink);border-color:var(--pink)}
-  .btn-memories:hover i{border-color:var(--pink)}
-  .hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-  .hero-meta span{font-family:Arial,sans-serif;font-size:11px;background:var(--white);border:1px solid var(--line);padding:8px 11px;border-radius:999px;color:var(--muted)}
-  .hero-meta b{color:var(--ink)}
-  .hero-photo{position:relative}
-  .hero-photo .main{width:100%;aspect-ratio:4/4.6;object-fit:cover;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.14)}
-  .hero-photo .tape{position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-2deg);background:#FFE9A8;padding:6px 18px;font-family:Arial,sans-serif;font-size:10px;font-weight:900;letter-spacing:2px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
-  .hero-photo .caption{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
-  .hero-photo .caption b{font-family:Arial,sans-serif;font-size:12px}
-  .hero-photo .caption span{font-family:Arial,sans-serif;font-size:10px;color:var(--muted);white-space:nowrap}
-  .hero-photo .badge{position:absolute;top:18px;right:-6px;background:var(--ink);color:#fff;font-family:Arial,sans-serif;font-size:10px;font-weight:900;letter-spacing:1px;padding:9px 11px;border-radius:999px;transform:rotate(4deg)}
-  .music{background:var(--dark);color:#fff;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px;margin:6px 0 0}
-  .music .cover{width:52px;height:52px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
-  .music .meta{flex:1;min-width:0}
-  .music .meta b{font-family:Arial,sans-serif;font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .music .meta span{font-family:Arial,sans-serif;font-size:11px;color:#B9B9D6}
-  .music .bar{height:5px;background:#2A2A45;border-radius:999px;margin-top:8px;overflow:hidden}
-  .music .bar i{display:block;height:100%;width:38%;background:var(--grad);border-radius:999px}
-  .music button{border:none;background:var(--grad);color:#fff;width:44px;height:44px;border-radius:50%;font-size:16px;cursor:pointer;flex-shrink:0}
-  .section{padding:clamp(26px,4vw,42px) 0}
-  .section.white{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .section-head{font-family:Arial,sans-serif;font-size:11px;font-weight:900;letter-spacing:3px;color:var(--muted);text-align:center}
-  .section-head b{color:var(--pink)}
-  .section h2{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(28px,4.5vw,44px);line-height:1;text-align:center;margin-top:10px;text-transform:uppercase}
-  .section h2 span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-  .section .sub{font-family:Arial,sans-serif;font-size:13px;color:var(--muted);line-height:1.7;text-align:center;max-width:620px;margin:12px auto 0}
-  .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
-  .about-card{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:18px}
-  .about-card .ico{font-size:22px}
-  .about-card b{font-family:Arial,sans-serif;font-size:13px;display:block;margin-top:10px}
-  .about-card p{font-family:Arial,sans-serif;font-size:12px;color:var(--muted);line-height:1.7;margin-top:6px}
-  .subj-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-  .subj{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
-  .subj .num{font-family:Arial,sans-serif;font-size:10px;font-weight:900;letter-spacing:2px;color:var(--pink)}
-  .subj h3{font-family:Impact,'Arial Black',sans-serif;font-size:24px;text-transform:uppercase;line-height:1}
-  .subj p{font-family:Arial,sans-serif;font-size:13px;color:var(--muted);line-height:1.7}
-  .subj .link{font-family:Arial,sans-serif;font-size:11px;font-weight:900;letter-spacing:1px;color:var(--blue);margin-top:auto}
-  .gallery-note{font-family:Arial,sans-serif;font-size:11px;color:var(--muted);text-align:center;margin-top:10px}
-  .collage{position:relative;margin-top:26px;min-height:520px}
-  .collage figure{position:absolute;background:var(--white);border:1px solid var(--line);padding:10px 10px 12px;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.12);cursor:grab;transition:transform .25s}
-  .collage figure:hover{transform:rotate(0deg) scale(1.03) !important;z-index:10}
-  .collage figure img{width:100%;object-fit:cover;border-radius:4px;background:#eee}
-  .collage figure figcaption{font-family:Arial,sans-serif;margin-top:8px}
-  .collage figure figcaption b{font-size:11px;letter-spacing:1px;display:block}
-  .collage figure figcaption span{font-size:11px;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
-  .collage .f1{width:38%;left:0;top:0;transform:rotate(-3deg);z-index:3}
-  .collage .f1 img{aspect-ratio:4/3.4}
-  .collage .f2{width:32%;left:36%;top:42px;transform:rotate(2deg);z-index:2}
-  .collage .f2 img{aspect-ratio:1/1.1}
-  .collage .f3{width:30%;right:0;top:0;transform:rotate(3deg);z-index:4}
-  .collage .f3 img{aspect-ratio:3/3.8}
-  .collage .f4{width:36%;left:6%;bottom:0;transform:rotate(1.5deg);z-index:3}
-  .collage .f4 img{aspect-ratio:4/2.8}
-  .collage .f5{width:34%;right:4%;bottom:8px;transform:rotate(-2deg);z-index:2}
-  .collage .f5 img{aspect-ratio:4/3}
-  .collage .headline{position:absolute;left:38%;bottom:110px;z-index:5;max-width:240px;background:var(--ink);color:#fff;padding:12px 14px;border-radius:4px;transform:rotate(-1deg)}
-  .collage .headline small{font-family:Arial,sans-serif;font-size:9px;letter-spacing:2px;color:#FFD1E5}
-  .collage .headline b{font-family:Impact,'Arial Black',sans-serif;font-size:18px;line-height:1.1;display:block;margin-top:4px;text-transform:uppercase}
-  .collage .headline p{font-family:Arial,sans-serif;font-size:11px;line-height:1.5;color:#D8D8EA;margin-top:6px}
-  .people{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
-  .person{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
-  .person img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:#eee}
-  .person b{font-family:Arial,sans-serif;font-size:13px;display:block;margin-top:10px}
-  .person span{font-family:Arial,sans-serif;font-size:11px;color:var(--muted);line-height:1.5;display:block;margin-top:4px}
-  footer{background:var(--dark);color:#D8D8EA;padding:28px 0 30px;text-align:center;margin-top:0}
-  footer .big{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(22px,3vw,28px);color:#fff;letter-spacing:1px}
-  footer .big span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-  footer p{font-family:Arial,sans-serif;font-size:11px;line-height:1.7;margin-top:8px}
-  footer a{color:#fff;font-weight:800;margin:0 6px}
-  @media(max-width:860px){
-    .hero{grid-template-columns:1fr}
-    .hero-photo{max-width:520px;margin:0 auto;width:100%}
-    .about-grid{grid-template-columns:1fr 1fr}
-    .collage{min-height:620px}
-    .collage .headline{left:4%;bottom:auto;top:46%}
-  }
-  @media(max-width:640px){
-    .top nav{display:none}
-    .menu-btn{display:flex;align-items:center;justify-content:center;width:42px;height:42px;background:var(--ink);color:#fff;border:none;border-radius:50%;font-size:18px;flex-shrink:0}
-    .about-grid{grid-template-columns:1fr}
-    .subj-grid{grid-template-columns:1fr}
-    .people{grid-template-columns:1fr 1fr}
-    .collage{min-height:980px}
-    .collage figure{position:relative;width:100% !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;transform:rotate(0deg) !important;margin-bottom:14px}
-    .collage .headline{position:relative;left:auto;bottom:auto;top:auto;max-width:100%;margin-bottom:14px;transform:rotate(0deg)}
-    .music{flex-wrap:wrap}
-    .cta-row{flex-direction:column;align-items:stretch}
-    .btn-story{justify-content:center}
-    .btn-memories{justify-content:center}
-  }
-  @media(max-width:380px){
-    .people{grid-template-columns:1fr}
-    .hero-meta span{width:100%;text-align:center}
-  }
-  @media(min-width:1280px){
-    .wrap{max-width:1180px}
-    .hero{gap:48px}
-    .collage{min-height:560px}
-  }
-</style>
-</head>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#3B82F6;--pink:#FF7EB6;--yellow:#FFD93D;--paper:#FFF8EE;--ink:#2B2B2B;--line:#E8DCC8}
+body{font-family:Nunito,Arial,sans-serif;background:var(--paper);color:var(--ink);background-image:repeating-linear-gradient(transparent 0 31px,#EAF0FF 31px 32px);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,248,238,.95);backdrop-filter:blur(8px);border-bottom:2px dashed var(--blue);display:flex;justify-content:space-between;align-items:center;padding:12px 16px;flex-wrap:wrap;gap:10px}
+.logo{font-family:Caveat,cursive;font-size:30px;font-weight:700}.logo span{color:var(--pink)}
+.top nav{display:flex;gap:6px;flex-wrap:wrap}.top nav a{font-size:11px;font-weight:900;padding:8px 12px;border-radius:999px;border:2px solid transparent}.top nav a.active,.top nav a:hover{background:var(--blue);color:#fff}
+.menu-btn{display:none;background:var(--pink);color:#fff;border:2px solid var(--ink);border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer}
+.mobile-menu{display:none;background:#FFF8EE;border-bottom:2px dashed var(--blue);padding:10px 16px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;font-weight:900;font-size:13px;padding:11px 4px;border-bottom:1px dashed #ddd}
+.wrap{max-width:1080px;margin:auto;padding:20px 16px 40px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;margin-top:14px}
+.sticker{display:inline-block;background:var(--yellow);padding:6px 12px;font-size:12px;font-weight:900;transform:rotate(-2deg);border:2px solid var(--ink)}
+.sticker.pink{background:#FFD1E5}.sticker.blue{background:#DCEBFF}.sticker.green{background:#D9FFE8}
+.hero h1{font-family:Caveat,cursive;font-size:clamp(52px,8vw,84px);line-height:.9;margin-top:12px}.hero h1 span{color:var(--blue)}.hero h1 i{color:var(--pink);font-style:normal}
+.hero p{margin-top:12px;line-height:1.7;color:#555}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pills span{border:2px solid var(--ink);background:#fff;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800}.pills span:nth-child(2){background:#FFE3F0}.pills span:nth-child(3){background:#DCEBFF}
+.btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.btns a{padding:13px 18px;border-radius:999px;font-weight:900;font-size:13px;border:2px solid var(--ink)}.btns a.solid{background:var(--pink);color:#fff}.btns a.ghost{background:#fff}
+.photo-card{background:#fff;border:2px solid var(--ink);padding:12px 12px 14px;transform:rotate(2deg);box-shadow:6px 6px 0 var(--blue);position:relative}.photo-card:before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);width:90px;height:24px;background:rgba(255,126,182,.5);border:1px dashed #fff}
+.photo-card img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid #eee;display:block}.photo-card p{font-family:Caveat,cursive;font-size:24px;text-align:center;margin-top:8px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px;box-shadow:5px 5px 0 #FFE3F0}
+.card h3{font-family:Caveat,cursive;font-size:32px;line-height:1}.card h3 span{color:var(--blue)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.music{display:flex;gap:14px;align-items:center}.music .cover{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--pink));display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}.music button{border:2px solid var(--ink);background:var(--yellow);padding:10px 14px;border-radius:999px;font-weight:900;cursor:pointer}
+.wall{margin-top:22px;background:#fff;border:2px dashed var(--blue);border-radius:18px;padding:16px;position:relative;min-height:340px;overflow:hidden}.wall h3{font-family:Caveat,cursive;font-size:30px}.wall p{font-size:12px;color:#888}
+.drag{position:absolute;width:120px;background:#fff;border:2px solid var(--ink);padding:6px;cursor:grab;touch-action:none;box-shadow:4px 4px 0 var(--pink)}.drag img{width:100%;height:90px;object-fit:cover;display:block}.drag span{font-family:Caveat,cursive;font-size:18px;display:block;text-align:center}
+/* EXTRA - PAMPUNO NG WHITE SPACE */
+.strip-note{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:center}
+.strip-note span{font-family:Caveat,cursive;font-size:20px;background:#fff;border:2px solid var(--ink);padding:6px 14px;transform:rotate(-1deg);box-shadow:3px 3px 0 var(--yellow)}
+.strip-note span:nth-child(2){transform:rotate(1.5deg);background:#FFE3F0}
+.strip-note span:nth-child(3){transform:rotate(-2deg);background:#DCEBFF}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.mini{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px;box-shadow:4px 4px 0 #DCEBFF}
+.mini b{font-size:13px;display:block}.mini p{font-size:12px;color:#666;line-height:1.6;margin-top:6px}
+.mini .tag{font-size:10px;font-weight:900;letter-spacing:1px;color:var(--pink)}
+.subj{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.subj div{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:16px;box-shadow:4px 4px 0 var(--yellow)}
+.subj h4{font-family:Caveat,cursive;font-size:28px}.subj p{font-size:13px;color:#555;line-height:1.65;margin-top:6px}.subj a{font-size:12px;font-weight:900;color:var(--blue);display:inline-block;margin-top:10px}
+/* GALLERY - FIELD NOTES STYLE, HINDI NAKA-LINE UP */
+.gallery{margin-top:26px}
+.gallery h2{font-family:Caveat,cursive;font-size:clamp(36px,5vw,46px);line-height:1}.gallery h2 span{color:var(--pink)}
+.gallery .sub{color:#777;font-size:13px;margin-top:6px}
+.collage{position:relative;margin-top:18px;background:#FFF0B8;border:2px dashed var(--ink);border-radius:16px;padding:16px;min-height:560px}
+.collage figure{position:absolute;background:#fff;border:2px solid var(--ink);padding:8px 8px 10px;box-shadow:4px 4px 0 var(--ink);cursor:grab;transition:transform .2s}
+.collage figure:hover{transform:rotate(0deg) scale(1.03) !important;z-index:20}
+.collage figure img{width:100%;object-fit:cover;display:block;border:1px solid #eee}
+.collage figure figcaption{font-family:Caveat,cursive;font-size:20px;text-align:center;margin-top:6px}
+.collage .c1{width:34%;left:16px;top:16px;transform:rotate(-3deg);z-index:3}.collage .c1 img{aspect-ratio:4/3.2}
+.collage .c2{width:29%;left:36%;top:44px;transform:rotate(2deg);z-index:2}.collage .c2 img{aspect-ratio:1/1.05}
+.collage .c3{width:28%;right:16px;top:16px;transform:rotate(3deg);z-index:4}.collage .c3 img{aspect-ratio:3/3.6}
+.collage .c4{width:33%;left:22px;bottom:16px;transform:rotate(1.5deg);z-index:3}.collage .c4 img{aspect-ratio:4/2.7}
+.collage .c5{width:31%;right:20px;bottom:16px;transform:rotate(-2deg);z-index:2}.collage .c5 img{aspect-ratio:4/2.9}
+.fieldnotes{position:absolute;left:38%;bottom:118px;z-index:5;max-width:240px;background:#2B2B2B;color:#fff;padding:13px 14px;border-radius:6px;transform:rotate(-1deg);box-shadow:4px 4px 0 var(--pink)}
+.fieldnotes small{font-family:Nunito,sans-serif;font-size:9px;letter-spacing:2px;color:#FFD1E5;font-weight:900}
+.fieldnotes b{font-family:Caveat,cursive;font-size:26px;line-height:1.1;display:block;margin-top:4px}
+.fieldnotes p{font-family:Nunito,sans-serif;font-size:11px;line-height:1.5;color:#D8D8EA;margin-top:6px}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.person{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px;text-align:center;box-shadow:4px 4px 0 #FFE3F0}
+.person img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}
+.person b{font-size:13px;display:block;margin-top:9px}.person span{font-size:11px;color:#777;display:block;margin-top:3px}
+.quest{margin-top:22px;background:var(--blue);color:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;text-align:center}.quest h3{font-family:Caveat,cursive;font-size:36px}.quest p{margin:10px 0}.quest button{background:var(--yellow);border:2px solid var(--ink);padding:12px 18px;border-radius:999px;font-weight:900;cursor:pointer}
+footer{text-align:center;padding:24px;font-size:12px;color:#888}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .collage{min-height:640px}
+  .fieldnotes{left:4%;bottom:auto;top:48%}
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .top nav{display:none}
+  .menu-btn{display:block}
+  .grid2{grid-template-columns:1fr}
+  .subj{grid-template-columns:1fr}
+  .people{grid-template-columns:1fr 1fr}
+  .drag{width:100px}.drag img{height:70px}
+  .collage{min-height:0;padding:12px}
+  .collage figure{position:relative;width:100% !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;transform:rotate(0deg) !important;margin-bottom:12px}
+  .fieldnotes{position:relative;left:auto;bottom:auto;top:auto;max-width:100%;margin-bottom:12px;transform:rotate(0deg)}
+  .btns{flex-direction:column}.btns a{text-align:center}
+}
+@media(max-width:420px){
+  .mini-grid{grid-template-columns:1fr}
+  .people{grid-template-columns:1fr}
+  .wall{min-height:420px}
+}
+@media(min-width:1280px){
+  .wrap{max-width:1180px}
+  .collage{min-height:600px}
+}
+</style></head>
 <body>
-
-<div class="top">
-  <div class="brand">BIA'S <span>WORLD</span></div>
-  <nav>
-    <a href="index.html" class="active">HOME</a>
-    <a href="about.html">ABOUT</a>
-    <a href="mil.html">MIL</a>
-    <a href="emtech.html">EMTECH</a>
-    <a href="community.html">COMMUNITY & CONTACT</a>
-  </nav>
-  <button class="menu-btn" onclick="document.getElementById('mMenu').classList.toggle('open')">☰</button>
-</div>
-<div class="mobile-menu" id="mMenu">
-  <a href="index.html">HOME</a>
-  <a href="about.html">ABOUT</a>
-  <a href="mil.html">MIL</a>
-  <a href="emtech.html">EMTECH</a>
-  <a href="community.html">COMMUNITY & CONTACT</a>
-</div>
+<div class="top"><div class="logo">bia's <span>journal</span> ✎</div><nav><a href="index.html" class="active">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="community.html">COMMUNITY & CONTACT</a></nav><button class="menu-btn" onclick="document.getElementById('mMenu').classList.toggle('open')">☰</button></div>
+<div class="mobile-menu" id="mMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="community.html">COMMUNITY & CONTACT</a></div>
 
 <div class="wrap">
-  <div class="hero">
-    <div>
-      <span class="kicker">STEM 12 — LIMPENGCO • PORTFOLIO</span>
-      <h1>HELLO,<br>I'M <span>BIA</span><br><em>— still learning, still growing.</em></h1>
-      <p class="lead">Hello! I am <b>Biajoy Garde</b>, but you may call me <b>Bia</b>. I am a student who enjoys creativity, learning new things, and making memories. This portfolio presents my interests, my experiences, and the lessons that have shaped my Senior High School journey.</p>
-      <div class="cta-row">
-        <button class="btn-story" onclick="location.href='about.html'">READ MY STORY →</button>
-        <button class="btn-memories" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})"><i>↓</i> SEE MY MEMORIES</button>
-      </div>
-      <div class="hero-meta">
-        <span><b>MOOD:</b> Loud, sponty, ever-changing</span>
-        <span><b>LOVES:</b> Music • Cameras • Side quests</span>
-        <span><b>DREAM:</b> Successful engineer</span>
-      </div>
-    </div>
-    <div class="hero-photo">
-      <span class="tape">BIAJOY GARDE • EST. 2026</span>
-      <span class="badge">NEW • SHS LIFE</span>
-      <img class="main" src="bia-bg.jpg" alt="Biajoy Garde - Main Photo">
-      <div class="caption"><b>Bia, in her element.</b><span>STEM 12 — Limpengco</span></div>
-    </div>
-  </div>
-
-  <div class="music">
-    <div class="cover">🎧</div>
-    <div class="meta"><b>Matilda — Harry Styles</b><span>Currently on repeat • Chill mode, as requested by Bia</span><div class="bar"><i></i></div></div>
-    <button type="button" onclick="toggleMusic(this)">▶</button>
-  </div>
-  <audio id="biaAudio" src="matilda.mp3" preload="none"></audio>
+<div class="hero">
+<div><span class="sticker">✦ STEM 12 - LIMPENGCO • 2026 ✦</span>
+<h1>hi, i'm <span>Bia!</span><br><i>welcome to my<br>little journal.</i></h1>
+<p>Hello! I'm <b>Biajoy</b>, but you can call me <b>Bia</b>. I enjoy creativity, learning new things, and making memories. I love drawing, listening to music, watching vlogs, and spending time with my friends and family. I'm still learning, growing, and working hard to achieve my dreams.</p>
+<div class="pills"><span>🎧 maingay</span><span>🗺️ side quests nd sponty trips</span><span>🌦️ mabilis magbago mood</span></div>
+<div class="btns"><a class="solid" href="about.html">READ MY STORY →</a><a class="ghost" href="#gallery">SEE MY MEMORIES ↓</a></div>
+</div>
+<div class="photo-card"><img src="dp.jpg" alt="Bia"><p>this is me — Biajoy Garde ♡</p></div>
 </div>
 
-<div class="section white">
-  <div class="wrap">
-    <div class="section-head">— <b>ABOUT BIA</b> —</div>
-    <h2>THREE WORDS,<br><span>ONE BIA.</span></h2>
-    <p class="sub">I am loud, spontaneous, and sincere. My mood may change quickly, yet my curiosity remains constant. I enjoy discovering new ideas and turning ordinary days into meaningful memories.</p>
-    <div class="about-grid">
-      <div class="about-card"><div class="ico">🔊</div><b>Maingay, in a good way</b><p>I bring energy into every room. I believe that laughter and honest conversation make learning more enjoyable and memorable.</p></div>
-      <div class="about-card"><div class="ico">🗺️</div><b>Side quests & sponty trips</b><p>I love unplanned adventures. Whether it is camping, swimming, or watching vlogs, I find lessons even in the smallest detours.</p></div>
-      <div class="about-card"><div class="ico">🎞️</div><b>Editing & media</b><p>I may not claim many talents, yet editing has become my own. My classmates often ask me to edit, and I gladly accept the challenge.</p></div>
-    </div>
-  </div>
+<div class="strip-note"><span>✎ journal entry #01 — SHS life</span><span>★ still learning, still growing</span><span>♡ made with love + chaos</span></div>
+
+<div class="grid2">
+<div class="card"><h3>now playing <span>🎵</span></h3><p style="font-size:13px;color:#777;margin-top:6px">The song that keeps repeating in my head.</p>
+<div class="music" style="margin-top:12px"><div class="cover">🎧</div><div style="flex:1"><b>Matilda — 【entity_hint-{"display_string":"Harry Styles"}】</b><br><span style="font-size:12px;color:#777">Tap to play on Spotify</span></div><a href="https://open.spotify.com/search/matilda%20harry%20styles" target="_blank"><button type="button">▶ PLAY</button></a></div>
+<p style="font-size:12px;color:#888;margin-top:10px">“You can let it go, you can throw a party full of everyone you know.” — for the days that need a hug.</p></div>
+<div class="card"><h3>what makes me <span>happy?</span></h3><p style="margin-top:8px;line-height:1.7;font-size:14px">Drawing. Music. Cameras. Vehicles. Gadgets. Camping. Swimming. Photography. Online games. Vlogs. Side quests. <b>#YOLO</b></p><p style="margin-top:8px;font-family:Caveat,cursive;font-size:22px">— my life is full of colors, I promise.</p></div>
 </div>
 
-<div class="section">
-  <div class="wrap">
-    <div class="section-head">— <b>MY ACADEMIC JOURNEY</b> —</div>
-    <h2>WHAT I <span>LEARNED.</span></h2>
-    <p class="sub">These two subjects taught me to think critically, to create responsibly, and to communicate with purpose. Each activity contributed to my growth as a learner and as a storyteller.</p>
-    <div class="subj-grid">
-      <div class="subj"><span class="num">SUBJECT 01 • MEDIA & INFORMATION LITERACY</span><h3>MIL</h3><p>I learned that photography is not merely about taking pictures. It is about capturing moments and telling stories through images, while remaining truthful and responsible.</p><a class="link" href="mil.html">EXPLORE MIL →</a></div>
-      <div class="subj"><span class="num">SUBJECT 02 • EMPOWERMENT TECHNOLOGIES</span><h3>EMTECH</h3><p>I learned to use digital tools with patience and creativity. From websites to spreadsheets, I discovered how technology can organize ideas and share information effectively.</p><a class="link" href="emtech.html">EXPLORE EMTECH →</a></div>
-    </div>
-  </div>
+<div class="mini-grid">
+<div class="mini"><span class="tag">NOTE 01 • ABOUT</span><b>Loud, but sincere</b><p>I bring energy into every room. I believe laughter and honest conversation make learning more enjoyable.</p></div>
+<div class="mini"><span class="tag">NOTE 02 • HOBBY</span><b>Editing era ✂️</b><p>I may not have many talents, yet editing has become my own. My classmates often ask me to edit.</p></div>
+<div class="mini"><span class="tag">NOTE 03 • DREAM</span><b>Future engineer</b><p>My goal is simple: to become a successful engineer and to live a happy life. I am working hard for it.</p></div>
 </div>
 
-<div class="section white" id="gallery">
-  <div class="wrap">
-    <div class="section-head">— <b>FROM MY JOURNAL</b> —</div>
-    <h2>MEMORIES,<br><span>NOT JUST PHOTOS.</span></h2>
-    <p class="sub">This collection is presented like a journal page. The photographs overlap because memories do the same. They are not arranged in a straight line, for life rarely follows one.</p>
-    <div class="collage" id="collage">
-      <figure class="f1"><img src="gallery1.jpg" alt="Gallery 1"><figcaption><b>01 — THE BEGINNING</b><span>A quiet moment that later became one of my favorite memories.</span></figcaption></figure>
-      <figure class="f2"><img src="gallery2.jpg" alt="Gallery 2"><figcaption><b>02 — WITH MY PEOPLE</b><span>Laughter, side quests, and stories I still retell today.</span></figcaption></figure>
-      <figure class="f3"><img src="gallery3.jpg" alt="Gallery 3"><figcaption><b>03 — IN FOCUS</b><span>Learning to see clearly, one frame at a time.</span></figcaption></figure>
-      <div class="headline"><small>FIELD NOTES • SHS LIFE</small><b>She collects moments, not just photos.</b><p>Bia believes that every memory, whether loud or quiet, deserves to be remembered with honesty.</p></div>
-      <figure class="f4"><img src="gallery4.jpg" alt="Gallery 4"><figcaption><b>04 — SPONTY TRIP</b><span>An unplanned day that turned into a lasting story.</span></figcaption></figure>
-      <figure class="f5"><img src="gallery5.jpg" alt="Gallery 5"><figcaption><b>05 — STILL GROWING</b><span>I am still learning, still growing, and still dreaming.</span></figcaption></figure>
-    </div>
-    <p class="gallery-note">Tip: On desktop, you may drag the photos to rearrange them. On mobile, they stack neatly like a journal.</p>
-  </div>
+<div class="subj">
+<div><span class="sticker blue">SUBJECT 01 • MIL 📸</span><h4 style="margin-top:8px">Photography + News</h4><p>I learned that photography is not merely about taking pictures. It is about capturing moments and telling stories through images, while remaining truthful and responsible.</p><a href="mil.html">EXPLORE MIL →</a></div>
+<div><span class="sticker pink">SUBJECT 02 • EMTECH 💻</span><h4 style="margin-top:8px">Tools + Websites</h4><p>I learned to use digital tools with patience and creativity. From websites to spreadsheets, I discovered how technology can organize ideas effectively.</p><a href="emtech.html">EXPLORE EMTECH →</a></div>
 </div>
 
-<div class="section">
-  <div class="wrap">
-    <div class="section-head">— <b>COMMUNITY</b> —</div>
-    <h2>MY PEOPLE, <span>MY WORLD.</span></h2>
-    <p class="sub">I hope that others will recognize me through my interests and experiences. More importantly, I hope they will see how many memories and lessons have become part of my Senior High School life.</p>
-    <div class="people">
-      <div class="person"><img src="classmate1.jpg" alt="Classmate 1"><b>Classmate 1</b><span>STEM 12 — Limpengco<br>Partner in side quests</span></div>
-      <div class="person"><img src="classmate2.jpg" alt="Classmate 2"><b>Classmate 2</b><span>STEM 12 — Limpengco<br>Always up for sponty trips</span></div>
-      <div class="person"><img src="classmate3.jpg" alt="Classmate 3"><b>Classmate 3</b><span>STEM 12 — Limpengco<br>My editing buddy</span></div>
-    </div>
-    <div style="text-align:center;margin-top:20px"><a href="community.html" style="font-family:Arial,sans-serif;font-size:12px;font-weight:900;letter-spacing:1px;border-bottom:2px solid var(--ink);padding-bottom:4px">MEET EVERYONE + SAY HI →</a></div>
-  </div>
+<div class="wall" id="wall"><h3>📌 drag my photo wall!</h3><p>Drag the photos anywhere you like. That is how my journal really looks — messy, but I arranged it myself. Haha.</p>
+<div class="drag" style="left:20px;top:90px"><img src="g1.jpg"><span>fav memory 1</span></div>
+<div class="drag" style="left:170px;top:110px;transform:rotate(3deg)"><img src="g2.jpg"><span>sponty trip!</span></div>
+<div class="drag" style="left:330px;top:90px;transform:rotate(-3deg)"><img src="g3.jpg"><span>side quest #YOLO</span></div>
+<div class="drag" style="left:500px;top:120px"><img src="g4.jpg"><span>camping era</span></div>
 </div>
 
-<footer>
-  <div class="big">BIA'S <span>WORLD</span></div>
-  <p>© 2026 Biajoy Garde • STEM 12 - Limpengco • All Rights Reserved<br>
-  <a href="index.html">Home</a> <a href="about.html">About</a> <a href="mil.html">MIL</a> <a href="emtech.html">EmTech</a> <a href="community.html">Community & Contact</a><br>
-  biajoy843@gmail.com</p>
-</footer>
+<div class="gallery" id="gallery"><h2>my gallery <span>— memories</span></h2><p class="sub">Not arranged in a straight line, because memories are not either. This is my Field Notes page — overlapping, honest, and a little messy.</p>
+<div class="collage" id="collage">
+<figure class="c1"><img src="g1.jpg" alt="Gallery 1"><figcaption>memory 01 — the beginning</figcaption></figure>
+<figure class="c2"><img src="g2.jpg" alt="Gallery 2"><figcaption>memory 02 — with my people</figcaption></figure>
+<figure class="c3"><img src="g3.jpg" alt="Gallery 3"><figcaption>memory 03 — in focus</figcaption></figure>
+<div class="fieldnotes"><small>FIELD NOTES • SHS LIFE</small><b>She collects moments, not just photos.</b><p>Bia believes that every memory, whether loud or quiet, deserves to be remembered with honesty.</p></div>
+<figure class="c4"><img src="g4.jpg" alt="Gallery 4"><figcaption>memory 04 — sponty trip</figcaption></figure>
+<figure class="c5"><img src="g5.jpg" alt="Gallery 5"><figcaption>memory 05 — still growing</figcaption></figure>
+<figure class="c1" style="left:auto;right:14px;top:auto;bottom:14px;transform:rotate(-1deg);width:28%"><img src="g6.jpg" alt="Gallery 6" style="aspect-ratio:1/1"><figcaption>memory 06 — extra love</figcaption></figure>
+</div>
+<p style="font-size:11px;color:#999;margin-top:10px">Replace g1.jpg to g6.jpg with your real files. If you have more, just duplicate one figure. If you have fewer, delete the extra figure.</p>
+</div>
 
+<div class="people">
+<div class="person"><img src="classmate1.jpg" alt="Classmate 1"><b>Classmate 1</b><span>STEM 12 — Limpengco • Partner in side quests</span></div>
+<div class="person"><img src="classmate2.jpg" alt="Classmate 2"><b>Classmate 2</b><span>STEM 12 — Limpengco • Always up for sponty trips</span></div>
+<div class="person"><img src="classmate3.jpg" alt="Classmate 3"><b>Classmate 3</b><span>STEM 12 — Limpengco • My editing buddy</span></div>
+</div>
+<div style="text-align:center;margin-top:14px"><a href="community.html" style="font-weight:900;font-size:13px;border-bottom:2px solid var(--ink);padding-bottom:3px">MEET EVERYONE + SAY HI →</a></div>
+
+<div class="quest"><h3>🎲 side quest generator</h3><p id="questText">Click it — this might be your next sponty trip.</p><button onclick="newQuest()">GIVE ME A SIDE QUEST →</button></div>
+</div>
+<footer>© 2026 Biajoy Garde • Bia's Journal • All Rights Reserved • <a href="community.html">Community & Contact</a></footer>
 <script>
-  function toggleMusic(btn){
-    var a=document.getElementById('biaAudio');
-    if(a.paused){ a.play().catch(function(){}); btn.textContent='⏸'; }
-    else{ a.pause(); btn.textContent='▶'; }
-  }
-  (function(){
-    var figs=document.querySelectorAll('.collage figure');
-    var dragEl=null, sx=0, sy=0, ox=0, oy=0;
-    figs.forEach(function(f){
-      f.addEventListener('mousedown',function(e){
-        if(window.innerWidth<640) return;
-        dragEl=f; sx=e.clientX; sy=e.clientY;
-        var r=f.getBoundingClientRect(); var p=f.parentElement.getBoundingClientRect();
-        ox=r.left-p.left; oy=r.top-p.top;
-        f.style.position='absolute'; f.style.zIndex=20;
-      });
-    });
-    document.addEventListener('mousemove',function(e){
-      if(!dragEl) return;
-      dragEl.style.left=(ox+(e.clientX-sx))+'px';
-      dragEl.style.top=(oy+(e.clientY-sy))+'px';
-      dragEl.style.right='auto'; dragEl.style.bottom='auto';
-    });
-    document.addEventListener('mouseup',function(){ dragEl=null; });
-  })();
+var quests=["Take a photo walk today — 10 photos only, no filter.","Draw anything — just 10 minutes.","Make a camping playlist: 5 songs, no skipping.","Text a friend you have not talked to in a while.","Try a new vlog idea — film even just 30 seconds.","Go on a side quest: buy a snack you have never tried.","Edit one old photo and make it cinematic.","Go swimming — even just in your mind for now. Haha."];
+function newQuest(){document.getElementById('questText').textContent=quests[Math.floor(Math.random()*quests.length)];}
+document.querySelectorAll('.drag').forEach(function(el){let x=0,y=0,sx=0,sy=0,dragging=false;function start(e){dragging=true;const p=e.touches?e.touches[0]:e;sx=p.clientX-x;sy=p.clientY-y;el.style.zIndex=10;}function move(e){if(!dragging)return;const p=e.touches?e.touches[0]:e;x=p.clientX-sx;y=p.clientY-sy;el.style.left=x+'px';el.style.top=y+'px';}function end(){dragging=false;}el.addEventListener('mousedown',start);window.addEventListener('mousemove',move);window.addEventListener('mouseup',end);el.addEventListener('touchstart',start,{passive:true});window.addEventListener('touchmove',move,{passive:true});window.addEventListener('touchend',end);});
+document.querySelectorAll('.collage figure').forEach(function(f){
+  let dx=0,dy=0,sx=0,sy=0,drag=false;
+  f.addEventListener('mousedown',function(e){ if(window.innerWidth<760) return; drag=true; var r=f.getBoundingClientRect(); var p=f.parentElement.getBoundingClientRect(); sx=e.clientX; sy=e.clientY; dx=r.left-p.left; dy=r.top-p.top; f.style.zIndex=20; });
+  document.addEventListener('mousemove',function(e){ if(!drag) return; f.style.left=(dx+(e.clientX-sx))+'px'; f.style.top=(dy+(e.clientY-sy))+'px'; f.style.right='auto'; f.style.bottom='auto'; });
+  document.addEventListener('mouseup',function(){ drag=false; });
+});
 </script>
-</body>
-</html>
+</body></html>
