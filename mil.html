@@ -1,7 +1,70 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MIL — Bia's Journal</title><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
-<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Nunito,Arial,sans-serif;background:#FFF8EE;color:#2B2B2B;line-height:1.7}a{text-decoration:none;color:inherit}header{position:sticky;top:0;background:rgba(255,248,238,.97);border-bottom:2px dashed #3B82F6;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;flex-wrap:wrap;gap:10px}.logo{font-family:Caveat,cursive;font-size:30px;font-weight:700}.logo span{color:#FF7EB6}nav{display:flex;gap:6px;flex-wrap:wrap}nav a{font-size:11px;font-weight:900;padding:8px 12px;border-radius:999px}nav a.active,nav a:hover{background:#3B82F6;color:#fff}.wrap{max-width:860px;margin:auto;padding:24px 16px 40px}.card{background:#fff;border:2px solid #2B2B2B;border-radius:18px;padding:22px;box-shadow:5px 5px 0 #FFE3F0;margin-bottom:16px}h1{font-family:Caveat,cursive;font-size:52px;line-height:1}h2{font-family:Caveat,cursive;font-size:32px}footer{text-align:center;padding:20px;font-size:12px;color:#888}</style></head><body>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIL — Bia's Journal</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#3B82F6;--pink:#FF7EB6;--paper:#FFF8EE;--ink:#2B2B2B;--lblue:#DCEBFF;--lpink:#FFE3F0}
+body{font-family:Nunito,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:50;background:rgba(255,248,238,.97);border-bottom:2px dashed var(--blue);display:flex;justify-content:space-between;align-items:center;padding:12px 18px;flex-wrap:wrap;gap:10px}
+.logo{font-family:Caveat,cursive;font-size:30px;font-weight:700}.logo span{color:var(--pink)}
+nav{display:flex;gap:6px;flex-wrap:wrap} nav a{font-size:11px;font-weight:900;padding:8px 12px;border-radius:999px} nav a.active,nav a:hover{background:var(--blue);color:#fff}
+.wrap{max-width:1060px;margin:auto;padding:22px 16px 40px}
+.badge{display:inline-block;background:var(--lpink);border:2px solid var(--ink);padding:6px 12px;font-size:12px;font-weight:900;transform:rotate(-1deg)}
+h1{font-family:Caveat,cursive;font-size:clamp(44px,6vw,64px);line-height:1;margin:14px 0 6px} h1 span{color:var(--blue)}
+.sub{color:#777;font-size:14px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;box-shadow:5px 5px 0 var(--lpink);margin-top:16px}
+.card h2{font-family:Caveat,cursive;font-size:34px}
+.card h3{font-size:14px;margin-top:14px;color:var(--pink)}
+.card p{font-size:14px;color:#555;margin-top:4px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.photos figure{background:#fff;border:2px solid var(--ink);padding:8px;box-shadow:3px 3px 0 var(--lblue)}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.photos figcaption{font-family:Caveat,cursive;font-size:18px;text-align:center;margin-top:4px}
+.btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}.btns a{padding:12px 18px;border-radius:999px;font-weight:900;font-size:13px;border:2px solid var(--ink)}.btns a.solid{background:var(--pink);color:#fff}.btns a.ghost{background:#fff}
+footer{text-align:center;padding:24px;font-size:12px;color:#888}
+@media(max-width:560px){.photos{grid-template-columns:1fr}.btns{flex-direction:column}.btns a{text-align:center}}
+</style></head><body>
 <header><div class="logo">bia's <span>journal</span> ✎</div><nav><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html" class="active">MIL</a><a href="emtech.html">EMTECH</a><a href="community.html">COMMUNITY & CONTACT</a></nav></header>
-<div class="wrap"><h1>MIL 📸</h1><p style="color:#777">Media and Information Literacy — my reflections</p>
-<div class="card"><h2>Activity 1: Photography Challenge</h2><p><b>What I learned:</b> Photography is not merely about taking pictures. It is about capturing moments and telling stories through images, while remaining truthful and responsible.</p><p><b>Challenges / Realizations:</b> I realized angles, lighting, and choosing the right moment matter more than having an expensive camera.</p><p><b>How it helped me understand MIL:</b> I learned to be more careful about what I share and how images can shape what people believe.</p><p style="font-size:12px;color:#999;margin-top:8px">[TODO: Lagay mo dito yung MIL photos mo]</p></div>
-<div class="card"><h2>Activity 2: News / Broadcasting</h2><p><b>What I learned:</b> News should be verified before sharing. I learned to check the source, not just the headline.</p><p><b>Challenges / Realizations:</b> It was hard to stay neutral and clear when presenting, but I learned to prepare and practice.</p><p><b>How it helped me understand MIL:</b> I understood why responsible media matters — one wrong info can mislead many people.</p><p style="font-size:12px;color:#999;margin-top:8px">[TODO: Lagay mo dito yung MIL photos mo]</p></div>
-</div><footer>© 2026 Biajoy Garde • Bia's Journal • All Rights Reserved</footer></body></html>
+
+<div class="wrap">
+<span class="badge">✦ SUBJECT 01 • MIL 📸 ✦</span>
+<h1>MIL <span>— media & information literacy</span></h1>
+<p class="sub">Photography + News Broadcasting — my reflections</p>
+
+<div class="card">
+<span class="badge" style="background:var(--lblue)">ACTIVITY 01 • PHOTOGRAPHY</span>
+<h2>Photography</h2>
+<div class="photos">
+<figure><img src="mil-a.jpg" alt="Photography Activity"><figcaption>Photography — mil-a</figcaption></figure>
+<figure><img src="mil-a2.jpg" alt="Photography Activity 2"><figcaption>Photography — extra photo</figcaption></figure>
+</div>
+<h3>What you learned from the activity?</h3>
+<p>I learned that photography is not just about taking pictures but also about capturing moments and telling stories through images. In news broadcasting, videos help people understand what is happening around them.</p>
+<h3>What challenges or realizations you experienced?</h3>
+<p>One challenge I experienced was finding the right angle and timing to capture a meaningful photo. I also realized that even a simple video can share an important message when taken with purpose.</p>
+<h3>How the activity helped you understand the concepts and importance of MIL?</h3>
+<p>The activity helped me understand that pictures are also a form of media and information. It taught me to be more aware of what images communicate and how important it is to capture and share truthful and meaningful information.</p>
+</div>
+
+<div class="card">
+<span class="badge">ACTIVITY 02 • NEWS BROADCASTING</span>
+<h2>News Broadcasting</h2>
+<div class="photos">
+<figure><img src="mil-b.jpg" alt="News Broadcasting Activity"><figcaption>News Broadcasting — mil-b</figcaption></figure>
+<figure><img src="mil-b2.jpg" alt="News Broadcasting Activity 2"><figcaption>News Broadcasting — extra photo</figcaption></figure>
+</div>
+<h3>What you learned from the activity?</h3>
+<p>I learned that photography is not just about taking pictures but also about capturing moments and telling stories through images. In news broadcasting, videos help people understand what is happening around them.</p>
+<h3>What challenges or realizations you experienced?</h3>
+<p>One challenge I experienced was finding the right angle and timing to capture a meaningful photo. I also realized that even a simple video can share an important message when taken with purpose.</p>
+<h3>How the activity helped you understand the concepts and importance of MIL?</h3>
+<p>The activity helped me understand that pictures are also a form of media and information. It taught me to be more aware of what images communicate and how important it is to capture and share truthful and meaningful information.</p>
+</div>
+
+<div class="btns"><a class="solid" href="emtech.html">NEXT: EMTECH →</a><a class="ghost" href="about.html">← BACK TO ABOUT</a></div>
+</div>
+<footer>© 2026 Biajoy Garde • Bia's Journal • All Rights Reserved</footer>
+</body></html>
