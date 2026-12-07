@@ -38,8 +38,6 @@ h1 span{color:var(--pink)}
 .classmates a:hover{transform:translateY(-2px)}
 .classmates a b{font-size:14px;display:block}.classmates a span{font-size:12px;color:var(--blue);font-weight:900}
 .classmates a p{font-size:12px;color:#999;margin-top:4px}
-
-/* CONTACT - with icons */
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 .contact-card{background:#FFF8EE;border:2px solid var(--ink);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;box-shadow:4px 4px 0 var(--lpink);transition:.2s}
 .contact-card:hover{transform:translateY(-3px);box-shadow:6px 6px 0 var(--pink)}
@@ -51,42 +49,39 @@ h1 span{color:var(--pink)}
 .contact-card b{font-size:14px;line-height:1.2}
 .contact-card span{font-size:12px;color:#555;word-break:break-all;line-height:1.4}
 .contact-card small{font-size:11px;font-weight:900;color:var(--blue);letter-spacing:.5px}
-
 .quote{background:#1E2A44;color:#fff;border:2px solid var(--ink);border-radius:18px;padding:22px;text-align:center;margin-top:18px;box-shadow:5px 5px 0 var(--pink)}
 .quote b{font-family:Caveat,cursive;font-size:clamp(24px,4vw,30px);display:block;line-height:1.2}.quote p{font-size:12px;color:#D8D8EA;margin-top:6px}
 footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height:1.6}
-
 @media(max-width:900px){
-  .wrap{max-width:720px}
-  .hero{grid-template-columns:1fr;gap:22px;text-align:center}
-  .hero-text{align-items:center}
-  .badge{align-self:center}
-  .btns{justify-content:center}
-  .photo{max-width:320px;margin:0 auto}
-  .contact-grid{grid-template-columns:1fr 1fr}
-  .classmates{grid-template-columns:1fr 1fr}
+.wrap{max-width:720px}
+.hero{grid-template-columns:1fr;gap:22px;text-align:center}
+.hero-text{align-items:center}
+.badge{align-self:center}
+.btns{justify-content:center}
+.photo{max-width:320px;margin:0 auto}
+.contact-grid{grid-template-columns:1fr 1fr}
+.classmates{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
-  header{justify-content:center;text-align:center;padding:10px 12px}
-  .logo{font-size:26px;width:100%}
-  nav{justify-content:center;width:100%}
-  nav a{font-size:10px;padding:7px 10px}
-  .wrap{padding:16px 14px 30px}
-  .hero{gap:18px;margin-top:14px}
-  .hero-text p{font-size:14px}
-  .btns{flex-direction:column;width:100%;margin-top:20px}
-  .btns a{width:100%}
-  .photo{max-width:280px;transform:rotate(0deg);box-shadow:4px 4px 0 var(--blue)}
-  .card{padding:16px;margin-top:14px}
-  .contact-grid,.classmates{grid-template-columns:1fr;gap:12px}
-  .quote{padding:18px 14px}
+header{justify-content:center;text-align:center;padding:10px 12px}
+.logo{font-size:26px;width:100%}
+nav{justify-content:center;width:100%}
+nav a{font-size:10px;padding:7px 10px}
+.wrap{padding:16px 14px 30px}
+.hero{gap:18px;margin-top:14px}
+.hero-text p{font-size:14px}
+.btns{flex-direction:column;width:100%;margin-top:20px}
+.btns a{width:100%}
+.photo{max-width:280px;transform:rotate(0deg);box-shadow:4px 4px 0 var(--blue)}
+.card{padding:16px;margin-top:14px}
+.contact-grid,.classmates{grid-template-columns:1fr;gap:12px}
+.quote{padding:18px 14px}
 }
 @media(max-width:380px){h1{font-size:38px}nav a{padding:6px 8px}.photo{max-width:100%}}
 </style></head><body>
 <header><div class="logo">bia's <span>journal</span> ✎</div><nav><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="community.html" class="active">COMMUNITY & CONTACT</a></nav></header>
-
 <div class="wrap">
-<span class="badge">✦ COMMUNITY & CONTACT • STEM 12 - LIMPENGCO ✦</span>
+<span class="badge">✦ COMMUNITY & CONTACT ✦</span>
 <div class="hero">
 <div class="hero-text">
 <h1>community <span>& contact ♡</span></h1>
@@ -95,17 +90,15 @@ footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height
 </div>
 <div class="photo"><img src="dp.jpg" alt="Bia"><p>say hi — Biajoy Garde ♡</p></div>
 </div>
-
 <div class="card" id="classmates"><h2>my <span>classmates</span></h2><p style="font-size:13px;color:#777;margin-top:4px">Check out their portfolios too!</p>
 <div class="classmates">
-<a href="#" target="_blank"><b>1. Classmate 1</b><span>VISIT WEBSITE →</span><p>TODO: Palitan ng name + link ni Bia</p></a>
-<a href="#" target="_blank"><b>2. Classmate 2</b><span>VISIT WEBSITE →</span><p>TODO: Palitan ng name + link ni Bia</p></a>
-<a href="#" target="_blank"><b>3. Classmate 3</b><span>VISIT WEBSITE →</span><p>TODO: Palitan ng name + link ni Bia</p></a>
-<a href="#" target="_blank"><b>4. Classmate 4</b><span>VISIT WEBSITE →</span><p>TODO: Palitan ng name + link ni Bia</p></a>
-<a href="#" target="_blank"><b>5. Classmate 5</b><span>VISIT WEBSITE →</span><p>TODO: Palitan ng name + link ni Bia</p></a>
+<a href="https://geanna-calma.netlify.app/" target="_blank"><b>1. Geanna Bongbongga</b><span>VISIT WEBSITE →</span></a>
+<a href="#" target="_blank"><b>2. Princess Sofhia M. Badillo</b><span>VISIT WEBSITE →</span></a>
+<a href="https://zyy-astrevyn.github.io/strwbrry-eve/" target="_blank"><b>3. Evangilyn Berches</b><span>VISIT WEBSITE →</span></a>
+<a href="https://zyy-astrevyn.github.io/madgs-website/" target="_blank"><b>4. Maria Antonette C. De Guzman</b><span>VISIT WEBSITE →</span></a>
+<a href="https://httpsaredprincipe0.wixsite.com/simple-webshii/contact" target="_blank"><b>5. Jared Principe</b><span>VISIT WEBSITE →</span></a>
 </div>
 </div>
-
 <div class="card"><h2>contact <span>me</span></h2><p style="font-size:13px;color:#777;margin-top:4px">Click any card to reach me!</p>
 <div class="contact-grid">
 <a class="contact-card" href="mailto:biajoy843@gmail.com">
@@ -122,9 +115,7 @@ footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height
 </a>
 </div>
 </div>
-
-<div class="quote"><b>“thanks for reading my journal!”</b><p>— Biajoy Garde • STEM 12 - LIMPENGCO</p></div>
+<div class="quote"><b>“thanks for reading my journal!”</b><p>— Biajoy Garde</p></div>
 </div>
-
 <footer>© 2026 Biajoy Garde • Bia's Journal • All Rights Reserved • Do not copy or reuse content without permission.</footer>
 </body></html>
