@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BIA'S JOURNAL — Biajoy Garde</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Great+Vibes&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--blue:#3B82F6;--pink:#FF7EB6;--paper:#FFF8EE;--ink:#2B2B2B;--lblue:#DCEBFF;--lpink:#FFE3F0}
@@ -25,7 +25,7 @@ nav a.active,nav a:hover{background:var(--blue);color:#fff}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:center;margin-top:10px}
 .hero-text{display:flex;flex-direction:column;justify-content:center;min-width:0}
 .badge{display:inline-block;background:var(--lpink);border:2px solid var(--ink);padding:6px 12px;font-size:12px;font-weight:900;transform:rotate(-1deg);line-height:1.3;align-self:flex-start}
-.hero h1{font-family:Caveat,cursive;font-size:clamp(48px,7vw,72px);line-height:.95;margin:14px 0 10px}.hero h1 span{color:var(--blue)}.hero h1 i{color:var(--pink);font-style:normal}
+.hero h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(54px,7vw,78px);line-height:1.05;margin:14px 0 10px}.hero h1 span{color:var(--blue)}.hero h1 i{color:var(--pink);font-style:normal}
 .hero p{color:#555;font-size:15px}
 .btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}.btns a{padding:12px 18px;border-radius:999px;font-weight:900;font-size:13px;border:2px solid var(--ink);text-align:center}.btns a.solid{background:var(--pink);color:#fff}.btns a.ghost{background:#fff}
 .photo{background:#fff;border:2px solid var(--ink);padding:12px;box-shadow:6px 6px 0 var(--blue);transform:rotate(1.5deg);width:100%;max-width:340px;justify-self:center}
@@ -35,7 +35,6 @@ nav a.active,nav a:hover{background:var(--blue);color:#fff}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px;box-shadow:5px 5px 0 var(--lpink)}
 .card h3{font-family:Caveat,cursive;font-size:32px}
-/* MUSIC PLAYER */
 .music{display:flex;gap:14px;align-items:center;margin-top:12px}
 .music .cover{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--pink));display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;animation:spin 6s linear infinite;animation-play-state:paused}
 .music .cover.playing{animation-play-state:running}
@@ -71,82 +70,81 @@ nav a.active,nav a:hover{background:var(--blue);color:#fff}
 .quest{margin-top:22px;background:var(--blue);color:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;text-align:center}.quest h3{font-family:Caveat,cursive;font-size:34px}.quest button{background:var(--pink);color:#fff;border:2px solid var(--ink);padding:12px 18px;border-radius:999px;font-weight:900;cursor:pointer;margin-top:10px}
 footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height:1.6}
 @media(max-width:900px){
-  .wrap{max-width:720px}
-  .hero{grid-template-columns:1fr;gap:22px;text-align:center}
-  .hero-text{align-items:center}
-  .btns{justify-content:center}
-  .photo{max-width:320px;margin:0 auto}
-  .grid2,.grid3,.subj,.collage{grid-template-columns:1fr 1fr}
-  .wall{min-height:980px}
+.wrap{max-width:720px}
+.hero{grid-template-columns:1fr;gap:22px;text-align:center}
+.hero-text{align-items:center}
+.btns{justify-content:center}
+.photo{max-width:320px;margin:0 auto}
+.grid2,.grid3,.subj,.collage{grid-template-columns:1fr 1fr}
+.wall{min-height:980px}
 }
 @media(max-width:600px){
-  header{padding:10px 12px}
-  .logo{font-size:24px}
-  nav{display:none}
-  .menu-btn{display:block}
-  .wrap{padding:16px 14px 30px}
-  .hero{gap:18px}
-  .btns{flex-direction:column;width:100%}
-  .btns a{width:100%}
-  .photo{max-width:280px;transform:rotate(0deg);box-shadow:4px 4px 0 var(--blue)}
-  .grid2,.grid3,.subj,.collage{grid-template-columns:1fr}
-  .strip span{font-size:17px}
-  .wall{min-height:1250px;padding:14px 10px}
-  .drag{width:110px}
-  .drag img{height:76px}
-  .gallery h2{font-size:34px}
+header{padding:10px 12px}
+.logo{font-size:24px}
+nav{display:none}
+.menu-btn{display:block}
+.wrap{padding:16px 14px 30px}
+.hero{gap:18px}
+.btns{flex-direction:column;width:100%}
+.btns a{width:100%}
+.photo{max-width:280px;transform:rotate(0deg);box-shadow:4px 4px 0 var(--blue)}
+.grid2,.grid3,.subj,.collage{grid-template-columns:1fr}
+.strip span{font-size:17px}
+.wall{min-height:1250px;padding:14px 10px}
+.drag{width:110px}
+.drag img{height:76px}
+.gallery h2{font-size:34px}
 }
 @media(max-width:380px){
-  .logo{font-size:22px}
-  .drag{width:100px}
-  .wall{min-height:1350px}
+.logo{font-size:22px}
+.drag{width:100px}
+.wall{min-height:1350px}
 }
 </style></head><body>
 <header><div class="logo">bia's <span>journal</span> ✎</div><nav><a href="index.html" class="active">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="community.html">COMMUNITY & CONTACT</a></nav><button class="menu-btn" onclick="document.getElementById('mMenu').classList.toggle('open')">☰</button></header>
 <div class="mobile-menu" id="mMenu"><a href="index.html" class="active">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="community.html">COMMUNITY & CONTACT</a></div>
-
 <div class="wrap">
 <div class="hero">
 <div class="hero-text">
 <span class="badge">✦ STEM 12 - LIMPENGCO • 2026 ✦</span>
-<h1>hi, i'm <span>Bia!</span><br><i>welcome to my<br>little journal.</i></h1>
-<p>Hello! I'm <b>Biajoy</b>, but you can call me <b>Bia</b>. I enjoy creativity, learning new things, and making memories. I love drawing, listening to music, watching vlogs, and spending time with my friends and family. I'm still learning, growing, and working hard to achieve my dreams.</p>
+<h1>Hi, I'm <span>Bia!</span><br><i>Welcome To My Little Journal.</i></h1>
+<p>Hello! I Am <b>Biajoy</b>, But You Can Call Me <b>Bia</b>. I Enjoy Creativity, Learning New Things, And Creating Meaningful Memories. I Love Drawing, Listening To Music, Watching Educational Vlogs, And Spending Quality Time With My Friends And Family. I Am Still Learning, Growing, And Working Hard To Achieve My Dreams.</p>
 <div class="btns"><a class="solid" href="about.html">READ MY STORY →</a><a class="ghost" href="#gallery">SEE MY MEMORIES ↓</a></div>
 </div>
-<div class="photo"><img src="dp.jpg" alt="Bia"><p>this is me — Biajoy Garde ♡</p></div>
+<div class="photo"><img src="dp.jpg" alt="Bia"><p>This Is Me — Biajoy Garde ♡</p></div>
 </div>
-<div class="strip"><span>✎ journal entry #01 — SHS life</span><span>★ still learning, still growing</span><span>♡ made with love + chaos</span></div>
+<div class="strip"><span>✎ Journal Entry #01 — SHS Life</span><span>★ Still Learning, Still Growing</span><span>♡ Made With Love And Creativity</span></div>
 <div class="grid2">
 <div class="card">
-<h3>now playing 🎵</h3>
-<p style="font-size:13px;color:#777">The song that keeps repeating in my head.</p>
+<h3>Now Playing 🎵</h3>
+<p style="font-size:13px;color:#777">The Song That Continues To Inspire Me.</p>
 <div class="music">
 <div class="cover" id="cover">🎧</div>
-<div class="music-info"><b>Matilda — Harry Styles</b><span id="songStatus">Paused • Tap Play to repeat</span></div>
+<div class="music-info"><b>Matilda — Harry Styles</b><span id="songStatus">Paused • Tap Play To Repeat</span></div>
 <button class="play-btn paused" id="playBtn" onclick="toggleSong()">▶ PLAY</button>
 </div>
 <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
 <div class="time-row"><span id="curTime">0:00</span><span id="durTime">0:00</span></div>
-<p style="font-size:12px;color:#888;margin-top:10px">“You can let it go, you can throw a party full of everyone you know.” — for the days that need a hug.</p>
+<p style="font-size:12px;color:#888;margin-top:10px">“You Can Let It Go, You Can Throw A Party Full Of Everyone You Know.” — A Reminder To Be Kind To Yourself.</p>
 <audio id="biaSong" src="matilda.mp3" loop preload="auto"></audio>
 </div>
-<div class="card"><h3>what makes me <span style="color:var(--blue)">happy?</span></h3><p style="margin-top:8px">Drawing. Music. Cameras. Vehicles. Gadgets. Camping. Swimming. Photography. Online games. Vlogs. Side quests. <b>#YOLO</b></p><p style="font-family:Caveat,cursive;font-size:22px;margin-top:8px">— my life is full of colors, I promise.</p></div>
+<div class="card"><h3>What Makes Me <span style="color:var(--blue)">Happy?</span></h3><p style="margin-top:8px">Drawing. Music. Cameras. Vehicles. Gadgets. Camping. Swimming. Photography. Online Games. Vlogs. Side Quests. <b>#YOLO</b></p><p style="font-family:Caveat,cursive;font-size:22px;margin-top:8px">— My Life Is Full Of Colors, I Promise.</p></div>
 </div>
 <div class="grid3">
-<div class="mini"><span class="tag">NOTE 01 • ABOUT</span><b>Loud, but sincere</b><p style="font-size:12px;color:#666">I bring energy into every room. I believe laughter and honest conversation make learning more enjoyable.</p></div>
-<div class="mini"><span class="tag">NOTE 02 • HOBBY</span><b>Editing era ✂️</b><p style="font-size:12px;color:#666">I may not have many talents, yet editing has become my own. My classmates often ask me to edit.</p></div>
-<div class="mini"><span class="tag">NOTE 03 • DREAM</span><b>Future engineer</b><p style="font-size:12px;color:#666">My goal is simple: to become a successful engineer and to live a happy life. I am working hard for it.</p></div>
+<div class="mini"><span class="tag">NOTE 01 • ABOUT</span><b>Loud, But Sincere</b><p style="font-size:12px;color:#666">I Bring Energy Into Every Room. I Believe That Laughter And Honest Conversation Make Learning More Enjoyable.</p></div>
+<div class="mini"><span class="tag">NOTE 02 • HOBBY</span><b>Editing Era ✂️</b><p style="font-size:12px;color:#666">I May Not Have Many Talents, Yet Editing Has Become My Own. My Classmates Often Ask Me To Edit Their Projects.</p></div>
+<div class="mini"><span class="tag">NOTE 03 • DREAM</span><b>Future Engineer</b><p style="font-size:12px;color:#666">My Goal Is Simple: To Become A Successful Engineer And To Live A Happy Life. I Am Working Hard For It.</p></div>
 </div>
 <div class="subj">
-<div><span class="badge" style="background:var(--lblue)">SUBJECT 01 • MIL 📸</span><h4>Photography + News</h4><p style="font-size:13px;color:#555">I learned that photography is not merely about taking pictures. It is about capturing moments and telling stories through images, while remaining truthful and responsible.</p><a href="mil.html">EXPLORE MIL →</a></div>
-<div><span class="badge">SUBJECT 02 • EMTECH 💻</span><h4>Tools + Websites</h4><p style="font-size:13px;color:#555">I learned to use digital tools with patience and creativity. From websites to spreadsheets, I discovered how technology can organize ideas effectively.</p><a href="emtech.html">EXPLORE EMTECH →</a></div>
+<div><span class="badge" style="background:var(--lblue)">SUBJECT 01 • MIL 📸</span><h4>Photography + News</h4><p style="font-size:13px;color:#555">I Learned That Photography Is Not Merely About Taking Pictures. It Is About Capturing Moments And Telling Stories Through Images, While Remaining Truthful And Responsible.</p><a href="mil.html">EXPLORE MIL →</a></div>
+<div><span class="badge">SUBJECT 02 • EMTECH 💻</span><h4>Tools + Websites</h4><p style="font-size:13px;color:#555">I Learned To Use Digital Tools With Patience And Creativity. From Websites To Spreadsheets, I Discovered How Technology Can Organize Ideas Effectively.</p><a href="emtech.html">EXPLORE EMTECH →</a></div>
 </div>
-<div class="gallery" id="gallery"><h2>my gallery <span>— field notes</span></h2><p style="color:#777;font-size:13px">Photos 1 to 12. Pantay na, hindi na lumalagpas.</p>
+<div class="gallery" id="gallery"><h2>My Gallery <span>— Field Notes</span></h2><p style="color:#777;font-size:13px">Photos 1 To 12. Evenly Aligned And Neatly Displayed.</p>
 <div class="collage">
 <figure><img src="1.jpg"><figcaption>CPAR Mixed Media Film</figcaption></figure>
 <figure><img src="2.jpg"><figcaption>EmTech Hands-On</figcaption></figure>
 <figure><img src="3.jpg"><figcaption>EmTech Hands-On</figcaption></figure>
-<div class="fieldnotes"><small>FIELD NOTES • SHS LIFE</small><b>She collects moments, not just photos.</b><p>Bia believes that every memory, whether loud or quiet, deserves to be remembered with honesty.</p></div>
+<div class="fieldnotes"><small>FIELD NOTES • SHS LIFE</small><b>She Collects Moments, Not Just Photos.</b><p>Every Memory, Whether Loud Or Quiet, Deserves To Be Remembered With Honesty And Gratitude.</p></div>
 <figure><img src="4.jpg"><figcaption>Practical Research 2 Pre-Oral Defense</figcaption></figure>
 <figure><img src="5.jpg"><figcaption>Teachers Day</figcaption></figure>
 <figure><img src="6.jpg"><figcaption>Intramurals Day 1</figcaption></figure>
@@ -157,21 +155,22 @@ footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height
 <figure><img src="11.jpg"><figcaption>UCSP Jingle Performance Task</figcaption></figure>
 <figure><img src="12.jpg"><figcaption>UCSP Jingle Performance Task</figcaption></figure>
 </div></div>
-<div class="wall" id="wall"><h3>📌 drag my photo wall! • PHOTOS 13 TO 22</h3><p>Drag the photos anywhere you like. Pwede na rin sa phone — hawakan mo lang yung photo at i-drag.</p>
+<div class="wall" id="wall"><h3>📌 Drag My Photo Wall! • PHOTOS 13 TO 28</h3><p>Drag The Photos Anywhere You Like. You Can Also Drag Them On Your Phone — Just Hold A Photo And Drag It.</p>
 <div class="drag" data-ox="18" data-oy="96" style="left:18px;top:96px"><img src="13.jpg"><span>H.O.P.E 2 TikTok Video</span></div>
 <div class="drag" data-ox="192" data-oy="96" style="left:192px;top:96px"><img src="14.jpg"><span>NAT Review</span></div>
 <div class="drag" data-ox="366" data-oy="96" style="left:366px;top:96px"><img src="15.jpg"><span>B.A.G.S: Be Aware &amp; Get Seen</span></div>
 <div class="drag" data-ox="540" data-oy="96" style="left:540px;top:96px"><img src="16.jpg"><span>B.A.G.S: Be Aware &amp; Get Seen</span></div>
-<div class="drag" data-ox="18" data-oy="290" style="left:18px;top:290px"><img src="17.jpg"><span>Memory 17</span></div>
-<div class="drag" data-ox="192" data-oy="290" style="left:192px;top:290px"><img src="18.jpg"><span>Memory 18</span></div>
-<div class="drag" data-ox="366" data-oy="290" style="left:366px;top:290px"><img src="19.jpg"><span>Memory 19</span></div>
-<div class="drag" data-ox="540" data-oy="290" style="left:540px;top:290px"><img src="20.jpg"><span>Memory 20</span></div>
-<div class="drag" data-ox="120" data-oy="484" style="left:120px;top:484px"><img src="21.jpg"><span>IPHP Project SOW</span></div>
-<div class="drag" data-ox="380" data-oy="484" style="left:380px;top:484px"><img src="22.jpg"><span>CPAR Found Objects Vlog</span></div>
+<div class="drag" data-ox="18" data-oy="290" style="left:18px;top:290px"><img src="21.jpg"><span>IPHP Project SOW</span></div>
+<div class="drag" data-ox="192" data-oy="290" style="left:192px;top:290px"><img src="22.jpg"><span>CPAR Found Objects Vlog</span></div>
+<div class="drag" data-ox="366" data-oy="290" style="left:366px;top:290px"><img src="23.jpg"><span>Last Day Of 2nd Term Examination</span></div>
+<div class="drag" data-ox="540" data-oy="290" style="left:540px;top:290px"><img src="24.jpg"><span>General Chemistry 1 - Laboratory Exercise On Paper Chromatography</span></div>
+<div class="drag" data-ox="18" data-oy="484" style="left:18px;top:484px"><img src="25.jpg"><span>General Chemistry 2 - Properties Of Liquids: Viscosity</span></div>
+<div class="drag" data-ox="192" data-oy="484" style="left:192px;top:484px"><img src="26.jpg"><span>IPHP Role Play</span></div>
+<div class="drag" data-ox="366" data-oy="484" style="left:366px;top:484px"><img src="27.jpg"><span>Canteen Hangout With Friends</span></div>
+<div class="drag" data-ox="540" data-oy="484" style="left:540px;top:484px"><img src="28.jpg"><span>LSHS Foundation Day</span></div>
 </div>
 <div class="controls"><button class="shuffle" onclick="shuffleWall()">↻ SHUFFLE WALL</button><button onclick="resetWall()">RESET WALL</button></div>
-<p style="font-size:11px;color:#999;text-align:center;margin-top:8px">Palitan mo lang yung caption ng 17-20 pag nasend mo na yung totoo.</p>
-<div class="quest"><h3>🎲 side quest generator</h3><p id="questText">Click it — this might be your next sponty trip.</p><button onclick="newQuest()">GIVE ME A SIDE QUEST →</button></div>
+<div class="quest"><h3>🎲 Side Quest Generator</h3><p id="questText">Click It — This Might Be Your Next Spontaneous Trip.</p><button onclick="newQuest()">GIVE ME A SIDE QUEST →</button></div>
 </div>
 <footer>© 2026 Biajoy Garde • Bia's Journal • All Rights Reserved • <a href="community.html">Community &amp; Contact</a></footer>
 <script>
@@ -185,24 +184,30 @@ var durTime=document.getElementById('durTime');
 song.loop=true;
 function fmt(s){if(!isFinite(s))return '0:00';var m=Math.floor(s/60);var sec=Math.floor(s%60);return m+':'+(sec<10?'0':'')+sec;}
 function toggleSong(){
-  if(song.paused){
-    song.play();
-    playBtn.textContent='⏸ PAUSE';
-    playBtn.classList.remove('paused');
-    songStatus.textContent='Now Playing • On Repeat 🔁';
-    cover.classList.add('playing');
-  }else{
-    song.pause();
-    playBtn.textContent='▶ PLAY';
-    playBtn.classList.add('paused');
-    songStatus.textContent='Paused • Tap Play to repeat';
-    cover.classList.remove('playing');
-  }
+if(song.paused){song.play();playBtn.textContent='⏸ PAUSE';playBtn.classList.remove('paused');songStatus.textContent='Now Playing • On Repeat 🔁';cover.classList.add('playing');}
+else{song.pause();playBtn.textContent='▶ PLAY';playBtn.classList.add('paused');songStatus.textContent='Paused • Tap Play To Repeat';cover.classList.remove('playing');}
 }
-song.addEventListener('timeupdate',function(){
-  if(song.duration){progressBar.style.width=(song.currentTime/song.duration*100)+'%';}
-  curTime.textContent=fmt(song.currentTime);
-  durTime.textContent=fmt(song.duration);
-});
+song.addEventListener('timeupdate',function(){if(song.duration){progressBar.style.width=(song.currentTime/song.duration*100)+'%';}curTime.textContent=fmt(song.currentTime);durTime.textContent=fmt(song.duration);});
 song.addEventListener('ended',function(){song.currentTime=0;song.play();});
-var quests=["Take a photo walk today — 10 photos
+var quests=["Take A Photo Walk Today — Capture 10 Photos That Show Your Learning Journey.","Review Your Notes For 15 Minutes And Write One Important Lesson You Learned.","Help A Classmate Understand A Difficult Topic In Your Subject.","Create A Short Video That Explains What You Learned This Week.","Organize Your Study Materials And Prepare For Your Next Examination.","Visit The School Library And Discover One New Educational Resource.","Write A Short Reflection About Your Progress As A Student.","Practice A New Digital Skill And Apply It To Your School Project."];
+function newQuest(){document.getElementById('questText').textContent=quests[Math.floor(Math.random()*quests.length)];}
+var wall=document.getElementById('wall');
+var drags=document.querySelectorAll('.drag');
+drags.forEach(function(el){
+var startX=0,startY=0,origX=0,origY=0,dragging=false;
+el.addEventListener('pointerdown',function(e){dragging=true;startX=e.clientX;startY=e.clientY;origX=el.offsetLeft;origY=el.offsetTop;el.setPointerCapture(e.pointerId);el.style.zIndex=10;});
+el.addEventListener('pointermove',function(e){if(!dragging)return;el.style.left=(origX+e.clientX-startX)+'px';el.style.top=(origY+e.clientY-startY)+'px';});
+el.addEventListener('pointerup',function(){dragging=false;el.style.zIndex=2;});
+});
+function shuffleWall(){
+drags.forEach(function(el){
+var maxX=wall.clientWidth-140;var maxY=wall.clientHeight-140;
+el.style.left=(Math.random()*Math.max(10,maxX))+'px';
+el.style.top=(96+Math.random()*Math.max(10,maxY-96))+'px';
+});
+}
+function resetWall(){
+drags.forEach(function(el){el.style.left=el.getAttribute('data-ox')+'px';el.style.top=el.getAttribute('data-oy')+'px';});
+}
+</script>
+</body></html>
