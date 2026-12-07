@@ -15,29 +15,18 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,248,238,.97);backdro
 nav{display:flex;gap:6px;flex-wrap:wrap}
 nav a{font-size:11px;font-weight:900;padding:8px 12px;border-radius:999px;white-space:nowrap;transition:.2s}
 nav a.active,nav a:hover{background:var(--blue);color:#fff}
-.wrap{max-width:1060px;margin:0 auto;padding:22px 16px 40px;width:100%}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 40px;width:100%;text-align:center}
 .badge{display:inline-block;background:var(--lpink);border:2px solid var(--ink);padding:6px 12px;font-size:12px;font-weight:900;transform:rotate(-1deg);line-height:1.3}
-h1{font-family:Caveat,cursive;font-size:clamp(44px,6vw,64px);line-height:1;margin:14px 0 6px}
+h1{font-family:Caveat,cursive;font-size:clamp(44px,6vw,64px);line-height:1;margin:14px 0 6px;text-align:center}
 h1 span{color:var(--pink)}
-.sub{color:#777;font-size:14px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:center;margin-top:18px}
-.hero-text{display:flex;flex-direction:column;justify-content:center;min-width:0}
-.hero-text p{color:#555;margin-top:10px;font-size:15px}
-.btns{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
-.btns a{padding:12px 18px;border-radius:999px;font-weight:900;font-size:13px;border:2px solid var(--ink);text-align:center;transition:.2s}
-.btns a.solid{background:var(--pink);color:#fff}.btns a.ghost{background:#fff}
-.btns a:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--ink)}
-.photo{background:#fff;border:2px solid var(--ink);padding:12px;box-shadow:6px 6px 0 var(--blue);transform:rotate(1.5deg);width:100%;max-width:340px;justify-self:center}
-.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid #eee}
-.photo p{font-family:Caveat,cursive;font-size:24px;text-align:center;margin-top:8px;line-height:1.1}
-.card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:5px 5px 0 var(--lpink);margin-top:18px}
-.card h2{font-family:Caveat,cursive;font-size:32px;line-height:1.1}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:5px 5px 0 var(--lpink);margin-top:18px;text-align:left}
+.card h2{font-family:Caveat,cursive;font-size:32px;line-height:1.1;text-align:center}
 .card h2 span{color:var(--blue)}
+.card>p{text-align:center}
 .classmates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.classmates a{background:#FFF8EE;border:2px solid var(--ink);border-radius:14px;padding:14px;display:block;box-shadow:3px 3px 0 var(--lblue);transition:.2s}
+.classmates a{background:#FFF8EE;border:2px solid var(--ink);border-radius:14px;padding:14px;display:block;box-shadow:3px 3px 0 var(--lblue);transition:.2s;text-align:left}
 .classmates a:hover{transform:translateY(-2px)}
 .classmates a b{font-size:14px;display:block}.classmates a span{font-size:12px;color:var(--blue);font-weight:900}
-.classmates a p{font-size:12px;color:#999;margin-top:4px}
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 .contact-card{background:#FFF8EE;border:2px solid var(--ink);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;box-shadow:4px 4px 0 var(--lpink);transition:.2s}
 .contact-card:hover{transform:translateY(-3px);box-shadow:6px 6px 0 var(--pink)}
@@ -49,16 +38,15 @@ h1 span{color:var(--pink)}
 .contact-card b{font-size:14px;line-height:1.2}
 .contact-card span{font-size:12px;color:#555;word-break:break-all;line-height:1.4}
 .contact-card small{font-size:11px;font-weight:900;color:var(--blue);letter-spacing:.5px}
+.btns{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;justify-content:center}
+.btns a{padding:12px 18px;border-radius:999px;font-weight:900;font-size:13px;border:2px solid var(--ink);text-align:center;transition:.2s}
+.btns a.solid{background:var(--pink);color:#fff}.btns a.ghost{background:#fff}
+.btns a:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--ink)}
 .quote{background:#1E2A44;color:#fff;border:2px solid var(--ink);border-radius:18px;padding:22px;text-align:center;margin-top:18px;box-shadow:5px 5px 0 var(--pink)}
 .quote b{font-family:Caveat,cursive;font-size:clamp(24px,4vw,30px);display:block;line-height:1.2}.quote p{font-size:12px;color:#D8D8EA;margin-top:6px}
 footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height:1.6}
 @media(max-width:900px){
 .wrap{max-width:720px}
-.hero{grid-template-columns:1fr;gap:22px;text-align:center}
-.hero-text{align-items:center}
-.badge{align-self:center}
-.btns{justify-content:center}
-.photo{max-width:320px;margin:0 auto}
 .contact-grid{grid-template-columns:1fr 1fr}
 .classmates{grid-template-columns:1fr 1fr}
 }
@@ -68,28 +56,18 @@ header{justify-content:center;text-align:center;padding:10px 12px}
 nav{justify-content:center;width:100%}
 nav a{font-size:10px;padding:7px 10px}
 .wrap{padding:16px 14px 30px}
-.hero{gap:18px;margin-top:14px}
-.hero-text p{font-size:14px}
-.btns{flex-direction:column;width:100%;margin-top:20px}
-.btns a{width:100%}
-.photo{max-width:280px;transform:rotate(0deg);box-shadow:4px 4px 0 var(--blue)}
 .card{padding:16px;margin-top:14px}
 .contact-grid,.classmates{grid-template-columns:1fr;gap:12px}
+.btns{flex-direction:column;width:100%;margin-top:20px}
+.btns a{width:100%}
 .quote{padding:18px 14px}
 }
-@media(max-width:380px){h1{font-size:38px}nav a{padding:6px 8px}.photo{max-width:100%}}
+@media(max-width:380px){h1{font-size:38px}nav a{padding:6px 8px}}
 </style></head><body>
 <header><div class="logo">bia's <span>journal</span> ✎</div><nav><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="community.html" class="active">COMMUNITY & CONTACT</a></nav></header>
 <div class="wrap">
 <span class="badge">✦ COMMUNITY & CONTACT ✦</span>
-<div class="hero">
-<div class="hero-text">
 <h1>community <span>& contact ♡</span></h1>
-<p>Thank you for visiting my journal! Gusto kong makilala nila ako kung ano interests ko, and experiences. Sana magustuhan nila portfolio ko at makita kung gaano karaming memories and learnings ang naging part ng SHS life ko.</p>
-<div class="btns"><a class="solid" href="mailto:biajoy843@gmail.com">SEND ME AN EMAIL →</a><a class="ghost" href="#classmates">SEE MY CLASSMATES ↓</a></div>
-</div>
-<div class="photo"><img src="dp.jpg" alt="Bia"><p>say hi — Biajoy Garde ♡</p></div>
-</div>
 <div class="card" id="classmates"><h2>my <span>classmates</span></h2><p style="font-size:13px;color:#777;margin-top:4px">Check out their portfolios too!</p>
 <div class="classmates">
 <a href="https://geanna-calma.netlify.app/" target="_blank"><b>1. Geanna Bongbongga</b><span>VISIT WEBSITE →</span></a>
@@ -116,6 +94,7 @@ nav a{font-size:10px;padding:7px 10px}
 </div>
 </div>
 <div class="quote"><b>“thanks for reading my journal!”</b><p>— Biajoy Garde</p></div>
+<div class="btns"><a class="solid" href="mailto:biajoy843@gmail.com">SEND ME AN EMAIL →</a><a class="ghost" href="#classmates">SEE MY CLASSMATES ↓</a></div>
 </div>
 <footer>© 2026 Biajoy Garde • Bia's Journal • All Rights Reserved • Do not copy or reuse content without permission.</footer>
 </body></html>
