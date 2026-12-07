@@ -25,10 +25,19 @@ h1 span{color:var(--blue)}
 .card h3{font-size:14px;margin-top:16px;color:var(--pink)}
 .card p{font-size:14px;color:#555;margin-top:4px;line-height:1.65}
 .photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.photos figure{background:#fff;border:2px solid var(--ink);padding:8px;box-shadow:3px 3px 0 var(--lpink)}
+.photos figure{background:#fff;border:2px solid var(--ink);padding:8px;box-shadow:3px 3px 0 var(--lpink);cursor:zoom-in}
 .photos img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .photos figcaption{font-family:Caveat,cursive;font-size:18px;text-align:center;margin-top:4px;line-height:1.1}
 .photos.single{grid-template-columns:1fr;max-width:520px}
+.wo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.wo-grid figure{background:#fff;border:2px solid var(--ink);padding:8px;box-shadow:3px 3px 0 var(--lpink);cursor:zoom-in}
+.wo-grid img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.wo-grid figcaption{font-family:Caveat,cursive;font-size:18px;text-align:center;margin-top:4px;line-height:1.1;min-height:22px}
+.lightbox{position:fixed;inset:0;background:rgba(20,15,10,.92);display:none;align-items:center;justify-content:center;z-index:999;padding:18px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:86vh;object-fit:contain;border:2px solid #FFF8EE}
+.lightbox span{position:absolute;top:14px;right:18px;color:#fff;font-size:28px}
+.lightbox .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#FFF8EE;font-family:Caveat,cursive;font-size:22px}
 .btns{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
 .btns a{padding:12px 18px;border-radius:999px;font-weight:900;font-size:13px;border:2px solid var(--ink);text-align:center;transition:.2s}
 .btns a.solid{background:var(--pink);color:#fff}.btns a.ghost{background:#fff}
@@ -36,32 +45,31 @@ h1 span{color:var(--blue)}
 footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height:1.6}
 @media(max-width:900px){.wrap{max-width:720px}.card{padding:20px}}
 @media(max-width:600px){
-  header{justify-content:center;text-align:center;padding:10px 12px}
-  .logo{font-size:26px;width:100%}
-  nav{justify-content:center;width:100%}
-  nav a{font-size:10px;padding:7px 10px}
-  .wrap{padding:16px 14px 30px}
-  .card{padding:16px;margin-top:14px}
-  .photos{grid-template-columns:1fr;gap:10px}
-  .photos.single{max-width:100%}
-  .btns{flex-direction:column;width:100%}
-  .btns a{width:100%}
+header{justify-content:center;text-align:center;padding:10px 12px}
+.logo{font-size:26px;width:100%}
+nav{justify-content:center;width:100%}
+nav a{font-size:10px;padding:7px 10px}
+.wrap{padding:16px 14px 30px}
+.card{padding:16px;margin-top:14px}
+.photos{grid-template-columns:1fr;gap:10px}
+.photos.single{max-width:100%}
+.wo-grid{grid-template-columns:1fr;gap:10px}
+.btns{flex-direction:column;width:100%}
+.btns a{width:100%}
 }
 @media(max-width:380px){h1{font-size:38px}nav a{padding:6px 8px}}
 </style></head><body>
 <header><div class="logo">bia's <span>journal</span> ✎</div><nav><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html" class="active">EMTECH</a><a href="community.html">COMMUNITY & CONTACT</a></nav></header>
-
 <div class="wrap">
 <span class="badge">✦ SUBJECT 02 • EMTECH 💻 ✦</span>
 <h1>EmTech <span>— empowerment technologies</span></h1>
 <p class="sub">Group activities + reflections</p>
-
 <div class="card">
 <span class="badge">ACTIVITY 01 • ROLEPLAY (Topic: Research)</span>
 <h2>Roleplay — Research</h2>
 <div class="photos">
-<figure><img src="et-b1.jpg" alt="Roleplay Research"><figcaption>Roleplay — et-b1</figcaption></figure>
-<figure><img src="et-b2.jpg" alt="Roleplay Research"><figcaption>Roleplay — et-b2</figcaption></figure>
+<figure onclick="openLightbox(this,'Roleplay')"><img src="et-b1.jpg" alt="Roleplay Research"><figcaption>Roleplay</figcaption></figure>
+<figure onclick="openLightbox(this,'Roleplay')"><img src="et-b2.jpg" alt="Roleplay Research"><figcaption>Roleplay</figcaption></figure>
 </div>
 <h3>What knowledge or skills you gained?</h3>
 <p>I learned different skills in using digital tools, creating websites, organizing information, and communicating through media. These activities also helped me become more familiar with technology and its uses in everyday life.</p>
@@ -70,13 +78,12 @@ footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height
 <h3>How the activity helped you develop your digital skills and creativity?</h3>
 <p>These activities helped me understand the importance of being responsible and creative when using media and technology. I also learned how to evaluate information, use digital tools properly, and share information effectively.</p>
 </div>
-
 <div class="card">
 <span class="badge" style="background:var(--lblue)">ACTIVITY 02 • GROUP INVESTIGATION (Google Site)</span>
 <h2>Group Investigation — Google Site</h2>
 <div class="photos">
-<figure><img src="et-c1.jpg" alt="Group Investigation"><figcaption>Group Investigation — et-c1</figcaption></figure>
-<figure><img src="et-c2.jpg" alt="Group Investigation"><figcaption>Group Investigation — et-c2</figcaption></figure>
+<figure onclick="openLightbox(this,'Group Investigation')"><img src="et-c1.jpg" alt="Group Investigation"><figcaption>Group Investigation</figcaption></figure>
+<figure onclick="openLightbox(this,'Group Investigation')"><img src="et-c2.jpg" alt="Group Investigation"><figcaption>Group Investigation</figcaption></figure>
 </div>
 <h3>What knowledge or skills you gained?</h3>
 <p>I learned different skills in using digital tools, creating websites, organizing information, and communicating through media. These activities also helped me become more familiar with technology and its uses in everyday life.</p>
@@ -85,13 +92,12 @@ footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height
 <h3>How the activity helped you develop your digital skills and creativity?</h3>
 <p>These activities helped me understand the importance of being responsible and creative when using media and technology. I also learned how to evaluate information, use digital tools properly, and share information effectively.</p>
 </div>
-
 <div class="card">
 <span class="badge">ACTIVITY 03 • MAIL MERGING</span>
 <h2>Mail Merging</h2>
 <div class="photos">
-<figure><img src="et-d1.jpg" alt="Mail Merging"><figcaption>Mail Merging — et-d1</figcaption></figure>
-<figure><img src="et-d2.jpg" alt="Mail Merging"><figcaption>Mail Merging — et-d2</figcaption></figure>
+<figure onclick="openLightbox(this,'Mail Merging')"><img src="et-d1.jpg" alt="Mail Merging"><figcaption>Mail Merging</figcaption></figure>
+<figure onclick="openLightbox(this,'Mail Merging')"><img src="et-d2.jpg" alt="Mail Merging"><figcaption>Mail Merging</figcaption></figure>
 </div>
 <h3>What knowledge or skills you gained?</h3>
 <p>I learned different skills in using digital tools, creating websites, organizing information, and communicating through media. These activities also helped me become more familiar with technology and its uses in everyday life.</p>
@@ -100,12 +106,11 @@ footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height
 <h3>How the activity helped you develop your digital skills and creativity?</h3>
 <p>These activities helped me understand the importance of being responsible and creative when using media and technology. I also learned how to evaluate information, use digital tools properly, and share information effectively.</p>
 </div>
-
 <div class="card">
 <span class="badge" style="background:var(--lblue)">ACTIVITY 04 • SHEET / EXCEL FORMULA</span>
 <h2>Sheet / Excel Formula</h2>
 <div class="photos single">
-<figure><img src="et-e.jpg" alt="Sheet Excel Formula"><figcaption>Sheet / Excel Formula — et-e</figcaption></figure>
+<figure onclick="openLightbox(this,'Sheet / Excel Formula')"><img src="et-e.jpg" alt="Sheet Excel Formula"><figcaption>Sheet / Excel Formula</figcaption></figure>
 </div>
 <h3>What knowledge or skills you gained?</h3>
 <p>I learned different skills in using digital tools, creating websites, organizing information, and communicating through media. These activities also helped me become more familiar with technology and its uses in everyday life.</p>
@@ -114,12 +119,11 @@ footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height
 <h3>How the activity helped you develop your digital skills and creativity?</h3>
 <p>These activities helped me understand the importance of being responsible and creative when using media and technology. I also learned how to evaluate information, use digital tools properly, and share information effectively.</p>
 </div>
-
 <div class="card">
 <span class="badge">ACTIVITY 05 • WIX WEBSITE</span>
 <h2>Wix Website</h2>
 <div class="photos single">
-<figure><img src="et-f.jpg" alt="Wix Website"><figcaption>Wix Website — et-f</figcaption></figure>
+<figure onclick="openLightbox(this,'Wix Website')"><img src="et-f.jpg" alt="Wix Website"><figcaption>Wix Website</figcaption></figure>
 </div>
 <h3>What knowledge or skills you gained?</h3>
 <p>I learned different skills in using digital tools, creating websites, organizing information, and communicating through media. These activities also helped me become more familiar with technology and its uses in everyday life.</p>
@@ -128,8 +132,25 @@ footer{text-align:center;padding:24px 16px;font-size:12px;color:#888;line-height
 <h3>How the activity helped you develop your digital skills and creativity?</h3>
 <p>These activities helped me understand the importance of being responsible and creative when using media and technology. I also learned how to evaluate information, use digital tools properly, and share information effectively.</p>
 </div>
-
+<div class="card">
+<span class="badge" style="background:var(--lblue)">WRITTEN OUTPUTS</span>
+<h2>Written Outputs</h2>
+<div class="wo-grid">
+<figure onclick="openLightbox(this,'2nd Term Diagnostic Exam in EmTech')"><img src="et-wo1.jpg" alt="2nd Term Diagnostic Exam in EmTech"><figcaption>2nd Term Diagnostic Exam in EmTech</figcaption></figure>
+<figure onclick="openLightbox(this,'1st Summative Test in EmTech')"><img src="et-wo2.jpg" alt="1st Summative Test in EmTech"><figcaption>1st Summative Test in EmTech</figcaption></figure>
+</div>
+</div>
 <div class="btns"><a class="solid" href="community.html">NEXT: COMMUNITY & CONTACT →</a><a class="ghost" href="mil.html">← BACK TO MIL</a></div>
 </div>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><span>×</span><img id="lightImg" src="" alt=""><div class="cap" id="lightCap"></div></div>
 <footer>© 2026 Biajoy Garde • Bia's Journal • All Rights Reserved</footer>
+<script>
+function openLightbox(fig,cap){
+var img=fig.querySelector('img');
+document.getElementById('lightImg').src=img.src;
+document.getElementById('lightCap').textContent=cap||'';
+document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open')}
+</script>
 </body></html>
